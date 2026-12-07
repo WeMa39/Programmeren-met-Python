@@ -140,6 +140,8 @@ textarea.code{min-height:110px;background:var(--code-bg)}
 .out .errl{color:#ffb4a8}
 .navbtns{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
 @media (max-width:560px){ .match{grid-template-columns:1fr} h2{font-size:21px} .card{padding:14px} }
+.plakmelding{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,520px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:15px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.plakmelding.toon{opacity:1}
 </style>
 </head>
 <body>
@@ -1968,6 +1970,27 @@ function chapterSig(ch){const o=allItems(ch).map(it=>{const a=S.answers[it.id]||
 (function(){let th=null;try{th=localStorage.getItem(COURSE_ID+"-theme")}catch(e){} if(th)document.documentElement.dataset.theme=th;
   document.getElementById("themeBtn").onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"); const nx=cur==="dark"?"light":"dark"; document.documentElement.dataset.theme=nx; try{localStorage.setItem(COURSE_ID+"-theme",nx)}catch(e){}}})();
 
+/* Plakken en slepen blokkeren in oefeningen: leerlingen typen alles zelf.
+   Geldt voor alle tekstvakken (code-editor, invoer, antwoordvakken), behalve het naamveld. */
+(function(){
+  const veld=t=>t&&t.closest&&t.closest('textarea,input[type=text],input:not([type]),[contenteditable=""],[contenteditable=true]');
+  const geblokkeerd=t=>{const v=veld(t); return v&&v.id!=="nm"};
+  let tmr=null;
+  function melding(){
+    let m=document.querySelector(".plakmelding");
+    if(!m){m=document.createElement("div");m.className="plakmelding";m.setAttribute("role","status");document.body.appendChild(m)}
+    m.textContent="Plakken mag hier niet: typ alles zelf, zo leer je het best.";
+    m.classList.add("toon"); clearTimeout(tmr); tmr=setTimeout(()=>m.classList.remove("toon"),2600);
+  }
+  const stop=e=>{if(geblokkeerd(e.target)){e.preventDefault();e.stopImmediatePropagation();melding()}};
+  document.addEventListener("paste",stop,true);
+  document.addEventListener("drop",stop,true);
+  document.addEventListener("beforeinput",e=>{if(/^insertFrom(Paste|Drop|PasteAsQuotation|YankRing)$/.test(e.inputType||""))stop(e)},true);
+  document.addEventListener("keydown",e=>{
+    const k=(e.key||"").toLowerCase();
+    if(((e.ctrlKey||e.metaKey)&&k==="v")||(e.shiftKey&&e.key==="Insert")) stop(e);
+  },true);
+})();
 render(); updateBar();
 </script>
 </body>
