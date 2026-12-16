@@ -254,6 +254,28 @@ details.afspraken summary{cursor:pointer;font-weight:700;color:var(--brand)}
 .dt-fn .uit{color:var(--muted)}
 .dt-fn .let{margin-top:6px;font-size:15px}
 .th-kop h3{margin:0}
+.vl-r.ged{background:rgba(42,157,75,.10)}
+.vl-r.skip{opacity:.4;text-decoration:line-through}
+.kz-dozen{display:flex;gap:8px;flex-wrap:wrap}
+.kz-vw{font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.kz-vw.leeg{color:var(--muted);font-size:14px}
+.kz-t,.kz-f{display:inline-block;color:#fff;border-radius:5px;padding:0 7px;font-family:ui-monospace,Consolas,monospace;font-weight:800}
+.kz-t{background:#2a8a4a} .kz-f{background:#c0392b}
+.kz-uit{background:#1d2433;color:#e8edf5;font-family:ui-monospace,Consolas,monospace;border-radius:8px;padding:8px 10px;min-height:38px;font-size:14px}
+.kz-split{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:12px 0}
+.kz-vraag{border:2px solid var(--brand);border-radius:10px;padding:6px 14px;font-weight:700;background:var(--brand-soft)}
+.kz-takken{display:flex;gap:12px;flex-wrap:wrap;padding-left:22px}
+.kz-tak{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--card);display:flex;gap:8px;align-items:center}
+.kz-anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start;margin:10px 0}
+.kz-anat pre{margin:0;font-size:15px}
+.kz-anat ul{margin:0;padding-left:18px;font-size:15px}
+.kz-anat .k{color:#7a4cc2;font-weight:800} .kz-anat .v{color:#1f6fd1;font-weight:700} .kz-anat .d{color:#c05621;font-weight:800} .kz-anat .b{background:rgba(42,157,75,.16);border-radius:3px}
+.kz-taal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0}
+.kz-taal>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kz-taal pre{margin:6px 0 0}
+@media (max-width:640px){ .kz-anat,.kz-taal{grid-template-columns:1fr} }
+.kz-op{background:#1f4e79}
+.kz-badge{color:#9a4d00;background:#fff0dc}
 .volg-hint{font-size:13.5px;color:var(--muted)}
 /* Oefenruimte: aparte modus, telt niet mee en verstuurt niets */
 :root{--oefen:#6b3fa0;--oefen-soft:#f0e8fa}
@@ -1428,9 +1450,16 @@ function verkeerDoel(sc,st,out){
   if(!bevat(out,[bereik],0.01)) return `De auto kwam aan, maar ik vind het bereik (${bereik} km) niet in je uitvoer.`;
   return null }
 
+/* Verkeer 3b: bij oranje rijdt de auto alleen door vanaf 50 km/u */
+function verkeerOranjeDoel(sc,st){ const door=sc.licht==="groen"||(sc.licht==="oranje"&&sc.snelheid>=50);
+  if(!st.actie) return "De auto doet niets. Gebruik auto.rijd() of auto.stop().";
+  if(door&&st.actie!=="rijd") return sc.licht==="groen"?"Het licht is groen: de auto mag doorrijden.":`Het licht is oranje en de auto rijdt ${sc.snelheid} km/u: te snel om nog veilig te stoppen. Hij moet doorrijden.`;
+  if(!door&&st.actie==="rijd") return sc.licht==="rood"?"De auto reed door het rode licht!":`Het licht is oranje en de auto rijdt maar ${sc.snelheid} km/u: hij kan nog veilig stoppen.`;
+  return null }
 const H_SCHEPEN3={2:"Schip A",6:"Schip B"}, H_SCHEPEN4={2:"Schip A",4:"Schip B",6:"Schip C"}, H_SCHEPEN5={3:"Boot",7:"Vrachtschip"};
 const hSc=(o)=>({kleur:"rood",label:"",...o});
 const ST_LIJN1={A:"Gent",B:"Brugge"}, ST_LIJN2={A:"Gent",B:"Brugge",C:"Oostende"}, ST_LANG={A:"perron A, max 8 wagons",B:"perron B"};
+const H_SCHEPEN5B={1:"Koelboot",3:"Koelschip",5:"Boot",7:"Vrachtschip"}, ST_BRUGGE2={A:"Gent",B:"Brugge, kort perron",C:"Brugge, lang perron"}, MZ4={1:"fietskoerier",2:"bestelwagen",3:"post",4:"vrachtwagen"};
 const MZ1={1:"even",2:"oneven"}, MZ2={1:"Brussel",2:"Antwerpen",3:"Oost-Vlaanderen",4:"rest"}, MZ3={1:"klein",2:"middel",3:"groot"};
 const wLevel=o=>({klaar:true,stappen:[],...o,opdracht:o.opdracht+W_UITLEG});
 const regNaam="# {NAAM}\n";
@@ -1639,6 +1668,16 @@ wLevel({ id:"H5", groep:"🏗️ De Havenkraan", titel:"Haven 5 - Zware containe
     moet:[[/lees_gewicht\s*\(/, "Lees het gewicht met kraan.lees_gewicht()."],[/^\s*elif\b/m,"Drie mogelijkheden: gebruik if, elif en else."]],
     hulp:["Welke grens controleer je eerst? Denk aan 6.2: Python stopt bij de eerste voorwaarde die waar is. En vergeet niet dat het gewicht tekst is.","<pre>gewicht = int(kraan.lees_gewicht())\nif gewicht &gt; 30:\n    print(...)\nelif gewicht &gt;= 20:\n    ...\nelse:\n    ...</pre>Een te zware container pak je niet op.","Zo kan het:<pre>"+regNaam+"from haven import kraan\n\ngewicht = int(kraan.lees_gewicht())\n\n# Kies het juiste schip\nif gewicht &gt; 30:\n    print(\"Deze container is te zwaar.\")\nelif gewicht &gt;= 20:\n    kraan.pak()\n    kraan.rechts(7)\n    kraan.zet()\nelse:\n    kraan.pak()\n    kraan.rechts(3)\n    kraan.zet()</pre>"],
     ok:"Je kraan kent zijn grenzen: elke container belandt juist!" } }),
+wLevel({ id:"H5b", groep:"🏗️ De Havenkraan", titel:"Haven 5b - Koelcontainers", genest:true,
+  opdracht:`<p><b>Rode</b> containers zijn <b>koelcontainers</b>: ze moeten naar een koelschip. Alle <b>andere</b> containers gaan naar een gewoon schip. Van elk soort ligt er een <b>klein</b> schip voor containers <b>lichter dan 20 ton</b> en een <b>groot</b> schip voor containers van <b>20 ton of meer</b>.</p><table class="api" style="max-width:480px"><tr><th></th><th>lichter dan 20 ton</th><th>20 ton of meer</th></tr><tr><td><b>rood</b></td><td>koelboot (vak 1)</td><td>koelschip (vak 3)</td></tr><tr><td><b>andere kleur</b></td><td>boot (vak 5)</td><td>vrachtschip (vak 7)</td></tr></table>${API_HAVEN}`,
+  hoofd:{ titel:"Programmeer de kraan", wereld:"haven",
+    html:`<p>Kies eerst op de <b>kleur</b>. Kies daarna, <b>binnen</b> die keuze, op het <b>gewicht</b>. Zo maak je een <code>if</code> … <code>else</code> in een <code>if</code> … <code>else</code>. De tweede keuze springt 4 spaties verder in.</p>`,
+    starter:"from haven import kraan\n\n",
+    scenarios:[["rood",12,1],["blauw",26,7],["rood",25,3],["groen",8,5],["rood",20,3],["geel",19,5]].map(([k,g,d])=>hSc({naam:`${{rood:"rode",blauw:"blauwe",groen:"groene",geel:"gele"}[k]} container van ${g} ton`,kleur:k,label:g+" t",gewicht:g,schepen:[1,3,5,7],namen:H_SCHEPEN5B,doel:d,doelNaam:{1:"de koelboot",3:"het koelschip",5:"de boot",7:"het vrachtschip"}[d],paneel:`📟 Kleur: ${k} · gewicht: ${g} ton`,tip:g===20?"Precies 20 ton hoort bij ‘20 ton of meer’: < of <= ?":""})),
+    doel:havenDoel,
+    moet:[[/lees_kleur\s*\(/, "Lees de kleur met kraan.lees_kleur()."],[/lees_gewicht\s*\(/, "Lees het gewicht met kraan.lees_gewicht()."],[/^\s*if\b/m,"Gebruik een if om de kleur te controleren."],[/^[ \t]+if\b/m,"Zet een tweede keuze (voor het gewicht) binnen je eerste keuze: die if springt in."],[/^[ \t]+else\b/m,"Ook de keuze binnenin heeft een else: lichter of zwaarder."]],
+    hulp:["Zeg het eerst in gewone taal: <i>Als de container rood is, dan: als hij lichter is dan 20 ton … anders … Anders (niet rood): als hij lichter is dan 20 ton … anders …</i> Welke twee dingen moet de kraan dus lezen?","<pre>kleur = kraan.lees_kleur()\ngewicht = int(kraan.lees_gewicht())\nkraan.pak()\nif kleur == \"rood\":\n    if gewicht &lt; 20:\n        kraan.rechts(1)\n    else:\n        ...\nelse:\n    if gewicht &lt; 20:\n        ...\n    else:\n        ...\nkraan.zet()</pre>De tweede keuze springt 4 spaties verder in, de bevelen daaronder nog eens 4.","Zo kan het:<pre>"+regNaam+"from haven import kraan\n\nkleur = kraan.lees_kleur()\ngewicht = int(kraan.lees_gewicht())\nkraan.pak()\nif kleur == \"rood\":\n    if gewicht &lt; 20:\n        kraan.rechts(1)\n    else:\n        kraan.rechts(3)\nelse:\n    if gewicht &lt; 20:\n        kraan.rechts(5)\n    else:\n        kraan.rechts(7)\nkraan.zet()</pre>"],
+    ok:"Koel of niet, licht of zwaar: elke container staat op het juiste schip!" } }),
 ...H_LUS,
 /* ======== HET STATION ======== */
 wLevel({ id:"T1", groep:"🚆 Het Station", titel:"Station 1 - De eerste wissel",
@@ -1671,6 +1710,16 @@ wLevel({ id:"T3", groep:"🚆 Het Station", titel:"Station 3 - Lange treinen",
     moet:[[/lees_wagons\s*\(/, "Lees het aantal wagons met trein.lees_wagons()."],[/^\s*if\b/m,"Gebruik een if."]],
     hulp:["trein.lees_wagons() geeft tekst. Wat moet je doen voor je ermee kunt rekenen of vergelijken?","<pre>wagons = int(trein.lees_wagons())\nlengte = wagons * 25\nprint(...)\nif wagons &lt;= 8:\n    wissel1.boven()\nelse:\n    wissel1.onder()</pre>","Zo kan het:<pre>"+regNaam+"from station import trein, wissel1\n\nwagons = int(trein.lees_wagons())\nlengte = wagons * 25\nprint(\"De trein is\", lengte, \"meter lang.\")\nif wagons &lt;= 8:\n    wissel1.boven()\nelse:\n    wissel1.onder()\ntrein.rijd()</pre>"],
     ok:"Korte en lange treinen staan allemaal aan het juiste perron!" } }),
+wLevel({ id:"T3b", groep:"🚆 Het Station", titel:"Station 3b - Twee perrons in Brugge", genest:true,
+  opdracht:`<p>Treinen naar <b>Gent</b> rijden over het <b>bovenste</b> spoor (wissel 1 boven). Treinen naar <b>Brugge</b> rijden onder. In Brugge zijn er twee perrons: een <b>kort</b> perron voor treinen tot en met <b>8 wagons</b> (wissel 2 boven) en een <b>lang</b> perron voor langere treinen (wissel 2 onder).</p>${API_STATION}`,
+  hoofd:{ titel:"Programmeer de wissels", wereld:"station",
+    html:`<p>Begin met <code>from station import trein, wissel1, wissel2</code>. Kies eerst op de <b>bestemming</b>. Alleen voor Brugge kies je daarna, <b>binnen</b> de <code>else</code>, op het <b>aantal wagons</b>.</p>`,
+    starter:"from station import trein, wissel1, wissel2\n\n",
+    scenarios:[["Brugge",5],["Gent",11],["Brugge",10],["Gent",6],["Brugge",8]].map(([b,n])=>({naam:`trein naar ${b} met ${n} wagons`,bestemming:b,wagons:n,wissel2:true,sporen:ST_BRUGGE2,doel:b==="Gent"?"A":n<=8?"B":"C",paneel:`🚆 Trein naar ${b} met ${n} wagons`,tip:b==="Brugge"&&n===8?"8 wagons passen nog net op het korte perron: < of <= ?":""})),
+    doel:stationDoel,
+    moet:[[/lees_bestemming\s*\(/, "Lees de bestemming met trein.lees_bestemming()."],[/lees_wagons\s*\(/, "Lees het aantal wagons met trein.lees_wagons()."],[/^[ \t]+if\b/m,"Zet de keuze voor het perron binnen je else: die if springt in."],[/^[ \t]+else\b/m,"Ook de keuze binnenin heeft een else: kort of lang perron."]],
+    hulp:["Volg met je vinger het spoor. Een trein naar Gent komt nooit aan wissel 2. Voor welke treinen moet je dus naar het aantal wagons kijken?","<pre>bestemming = trein.lees_bestemming()\nwagons = int(trein.lees_wagons())\nif bestemming == \"Gent\":\n    wissel1.boven()\nelse:\n    wissel1.onder()\n    if wagons &lt;= 8:\n        ...\n    else:\n        ...\ntrein.rijd()</pre>","Zo kan het:<pre>"+regNaam+"from station import trein, wissel1, wissel2\n\nbestemming = trein.lees_bestemming()\nwagons = int(trein.lees_wagons())\nif bestemming == \"Gent\":\n    wissel1.boven()\nelse:\n    wissel1.onder()\n    if wagons &lt;= 8:\n        wissel2.boven()\n    else:\n        wissel2.onder()\ntrein.rijd()</pre>"],
+    ok:"Elke trein staat aan het juiste perron, kort of lang!" } }),
 ...T_LUS,
 /* ======== HET MAGAZIJN ======== */
 wLevel({ id:"M1", groep:"📦 Het Magazijn", titel:"Magazijn 1 - Even of oneven",
@@ -1703,6 +1752,16 @@ wLevel({ id:"M3", groep:"📦 Het Magazijn", titel:"Magazijn 3 - Verzendkosten",
     moet:[[/lees_gewicht\s*\(/, "Lees het gewicht met robot.lees_gewicht()."],[/float\s*\(/,"Het gewicht is een kommagetal: zet het om met float()."],[/^\s*elif\b/m,"Drie bakken: gebruik if, elif en else."]],
     hulp:["Welke omzetting gebruik je voor een kommagetal? En welke grens controleer je eerst?","<pre>gewicht = float(robot.lees_gewicht())\nif gewicht &lt; 2:\n    robot.naar(1)\n    kosten = 4.5\nelif gewicht &lt; 10:\n    ...\nelse:\n    ...</pre>Toon de kosten na de if.","Zo kan het:<pre>"+regNaam+"from magazijn import robot\n\ngewicht = float(robot.lees_gewicht())\nif gewicht &lt; 2:\n    robot.naar(1)\n    kosten = 4.5\nelif gewicht &lt; 10:\n    robot.naar(2)\n    kosten = 7\nelse:\n    robot.naar(3)\n    kosten = 12\nrobot.leg()\nprint(\"De verzendkosten zijn\", kosten, \"euro.\")</pre>"],
     ok:"Elk pakje zit in de juiste bak, met de juiste prijs!" } }),
+wLevel({ id:"M3b", groep:"📦 Het Magazijn", titel:"Magazijn 3b - Fiets of vrachtwagen", genest:true,
+  opdracht:`<p>Pakjes voor <b>Oost-Vlaanderen</b> (de postcode begint met een <b>9</b>) leveren we zelf: lichte pakjes met de <b>fiets</b>, zware met de <b>bestelwagen</b>. Van alle andere pakjes gaan de lichte met de <b>post</b> en de zware met de <b>vrachtwagen</b>. Een pakje is <b>zwaar</b> vanaf <b>5 kg</b>.</p><table class="api" style="max-width:480px"><tr><th></th><th>lichter dan 5 kg</th><th>5 kg of meer</th></tr><tr><td><b>postcode 9xxx</b></td><td>bak 1 (fietskoerier)</td><td>bak 2 (bestelwagen)</td></tr><tr><td><b>andere postcode</b></td><td>bak 3 (post)</td><td>bak 4 (vrachtwagen)</td></tr></table>${API_MAGAZIJN}`,
+  hoofd:{ titel:"Programmeer de robot", wereld:"magazijn",
+    html:`<p>Kies eerst op de <b>postcode</b> (denk aan <code>//</code> uit Magazijn 2). Kies daarna, <b>binnen</b> die keuze, op het <b>gewicht</b>. Het gewicht is een kommagetal.</p>`,
+    starter:"from magazijn import robot\n\n",
+    scenarios:[[9000,2.5,1],[2000,12.5,4],[9940,7.2,2],[1000,1.2,3],[9300,5,2],[8500,4.9,3]].map(([p,g,b])=>({naam:`postcode ${p}, ${g.toFixed(1)} kg`,postcode:p,gewicht:g,bakken:4,labels:MZ4,label:String(p),doel:b,paneel:`📦 Postcode ${p} · ${g.toFixed(1)} kg`,tip:g===5?"Precies 5 kg is al zwaar: < of <= ?":""})),
+    doel:magazijnDoel,
+    moet:[[/lees_postcode\s*\(/, "Lees de postcode met robot.lees_postcode()."],[/lees_gewicht\s*\(/, "Lees het gewicht met robot.lees_gewicht()."],[/float\s*\(/,"Het gewicht is een kommagetal: zet het om met float()."],[/^[ \t]+if\b/m,"Zet de keuze voor het gewicht binnen je keuze voor de postcode: die if springt in."],[/^[ \t]+else\b/m,"Ook de keuze binnenin heeft een else: licht of zwaar."]],
+    hulp:["Welke keuze maak je eerst: Oost-Vlaanderen of niet? En hoe vind je het eerste cijfer van de postcode?","<pre>postcode = int(robot.lees_postcode())\ngewicht = float(robot.lees_gewicht())\nif postcode // 1000 == 9:\n    if gewicht &lt; 5:\n        robot.naar(1)\n    else:\n        ...\nelse:\n    if gewicht &lt; 5:\n        ...\n    else:\n        ...\nrobot.leg()</pre>","Zo kan het:<pre>"+regNaam+"from magazijn import robot\n\npostcode = int(robot.lees_postcode())\ngewicht = float(robot.lees_gewicht())\nif postcode // 1000 == 9:\n    if gewicht &lt; 5:\n        robot.naar(1)\n    else:\n        robot.naar(2)\nelse:\n    if gewicht &lt; 5:\n        robot.naar(3)\n    else:\n        robot.naar(4)\nrobot.leg()</pre>"],
+    ok:"Fiets, bestelwagen, post of vrachtwagen: elk pakje vertrekt juist!" } }),
 ...M_LUS,
 /* ======== HET VERKEER ======== */
 wLevel({ id:"V1", groep:"🚗 Het Verkeer", titel:"Verkeer 1 - Het verkeerslicht",
@@ -1735,6 +1794,16 @@ wLevel({ id:"V3", groep:"🚗 Het Verkeer", titel:"Verkeer 3 - Genoeg brandstof"
     moet:[[/lees_brandstof\s*\(/, "Lees de brandstof met auto.lees_brandstof()."],[/lees_afstand\s*\(/, "Lees de afstand met auto.lees_afstand()."],[/^\s*if\b/m,"Gebruik een if."]],
     hulp:["Met 20 liter en 15 km per liter: hoe ver kom je? Wanneer moet je dus tanken?","<pre>bereik = brandstof * 15\nprint(...)\nif bereik &lt; afstand:\n    auto.tank()\nauto.rijd()</pre>Een if zonder else mag: de auto rijdt in beide gevallen.","Zo kan het:<pre>"+regNaam+"from verkeer import auto\n\nbrandstof = int(auto.lees_brandstof())\nafstand = int(auto.lees_afstand())\nbereik = brandstof * 15\nprint(\"Met deze brandstof kan de auto\", bereik, \"km ver rijden.\")\nif bereik &lt; afstand:\n    auto.tank()\nauto.rijd()</pre>"],
     ok:"Je auto komt altijd aan, zonder onnodig te tanken!" } }),
+wLevel({ id:"V3b", groep:"🚗 Het Verkeer", titel:"Verkeer 3b - Oranje licht", genest:true,
+  opdracht:`<p>Bij <b>groen</b> rijdt de auto door en bij <b>rood</b> stopt hij. Bij <b>oranje</b> moet de auto stoppen, <b>behalve</b> als hij te snel rijdt om nog veilig te stoppen: rijdt hij <b>50 km/u of sneller</b>, dan rijdt hij door.</p>${API_VERKEER}`,
+  hoofd:{ titel:"Programmeer de auto", wereld:"verkeer",
+    html:`<p>Kies eerst op de kleur van het licht. Alleen bij <b>oranje</b> kies je daarna, <b>binnen</b> die keuze, op de <b>snelheid</b>.</p>`,
+    starter:"from verkeer import auto\n\n",
+    scenarios:[["oranje",70],["groen",30],["oranje",30],["rood",80],["oranje",50],["rood",40]].map(([l,v])=>({naam:`${l} licht, ${v} km/u`,licht:l,snelheid:v,paneel:`🚦 Snelheid van de auto: ${v} km/u`,tip:l==="oranje"&&v===50?"Precies 50 km/u is ‘50 km/u of sneller’: de auto rijdt door.":""})),
+    doel:verkeerOranjeDoel,
+    moet:[[/lees_licht\s*\(/, "Lees het licht met auto.lees_licht()."],[/lees_snelheid\s*\(/, "Lees de snelheid met auto.lees_snelheid()."],[/^[ \t]+if\b/m,"Zet de keuze voor de snelheid binnen de keuze voor oranje: die if springt in."],[/^[ \t]+else\b/m,"Ook de keuze binnenin heeft een else: doorrijden of stoppen."]],
+    hulp:["Bij welke kleur moet je naar de snelheid kijken? Bij groen en rood maakt de snelheid niets uit.","<pre>licht = auto.lees_licht()\nsnelheid = int(auto.lees_snelheid())\nif licht == \"groen\":\n    auto.rijd()\nelif licht == \"oranje\":\n    if snelheid &gt;= 50:\n        ...\n    else:\n        ...\nelse:\n    auto.stop()</pre>","Zo kan het:<pre>"+regNaam+"from verkeer import auto\n\nlicht = auto.lees_licht()\nsnelheid = int(auto.lees_snelheid())\nif licht == \"groen\":\n    auto.rijd()\nelif licht == \"oranje\":\n    if snelheid &gt;= 50:\n        auto.rijd()\n    else:\n        auto.stop()\nelse:\n    auto.stop()</pre>"],
+    ok:"Je auto kiest bij elk licht veilig: doorrijden of stoppen!" } }),
 ...V_LUS
 ];
 
@@ -4074,6 +4143,95 @@ const VAR_TIPS=`<ol class="afspr">
 <li><b>Rekenen met variabelen mag.</b> Een nieuwe waarde vervangt de oude.<br><span class="ok">totaal = prijs * aantal</span><span class="ok">teller = teller + 1</span></li>
 </ol>`;
 
+/* ---------------- Uitleg: keuzes (if, elif, else) - stap voor stap ---------------- */
+const KZ_PROG={
+  punten:{ kiesLabel:"De gebruiker typt:", vars:["punten"],
+    kies:[{t:"18",v:{punten:18}},{t:"12",v:{punten:12}},{t:"7",v:{punten:7}},{t:"16",v:{punten:16}}],
+    regels:[
+      {c:'punten = int(input("Hoeveel punten op 20? "))', set:"punten", t:v=>`Python vraagt de punten en de gebruiker typt <b>${v.punten}</b>. <code>int()</code> maakt er een getal van en Python bewaart het in de doos <code>punten</code>.`},
+      {c:'if punten >= 16:', cond:v=>v.punten>=16, toon:v=>`${v.punten} >= 16`},
+      {c:'    print("Heel goed!")', out:"Heel goed!"},
+      {c:'elif punten >= 10:', cond:v=>v.punten>=10, toon:v=>`${v.punten} >= 10`},
+      {c:'    print("Geslaagd.")', out:"Geslaagd."},
+      {c:'else:'},
+      {c:'    print("Niet geslaagd.")', out:"Niet geslaagd."},
+      {c:'print("Tot ziens!")', out:"Tot ziens!"}] },
+  genest:{ kiesLabel:"De gebruiker typt:", vars:["antwoord","aantal"],
+    kies:[{t:"J en -10",v:{antwoord:"J",aantal:-10}},{t:"J en 10",v:{antwoord:"J",aantal:10}},{t:"N en -1",v:{antwoord:"N",aantal:-1}},{t:"N en 0",v:{antwoord:"N",aantal:0}},{t:"ja en 10",v:{antwoord:"ja",aantal:10}}],
+    regels:[
+      {c:'antwoord = input("Geef J of N in: ")', set:"antwoord", w:v=>`"${v.antwoord}"`, t:v=>`De gebruiker typt <b>${esc(v.antwoord)}</b>. Python bewaart de tekst <code>"${esc(v.antwoord)}"</code> in de doos <code>antwoord</code>.`},
+      {c:'aantal = int(input("Geef een getal in: "))', set:"aantal", t:v=>`De gebruiker typt <b>${v.aantal}</b>. <code>int()</code> maakt er een getal van en Python bewaart het in de doos <code>aantal</code>.`},
+      {c:'if antwoord == "J":', cond:v=>v.antwoord==="J", toon:v=>`"${v.antwoord}" == "J"`},
+      {c:'    if aantal < 0:', cond:v=>v.aantal<0, toon:v=>`${v.aantal} < 0`},
+      {c:'        print("Antwoord 1")', out:"Antwoord 1"},
+      {c:'    else:'},
+      {c:'        print("Antwoord 2")', out:"Antwoord 2"},
+      {c:'else:'},
+      {c:'    if aantal < 0:', cond:v=>v.aantal<0, toon:v=>`${v.aantal} < 0`},
+      {c:'        print("Antwoord 3")', out:"Antwoord 3"},
+      {c:'    else:'},
+      {c:'        print("Antwoord 4")', out:"Antwoord 4"},
+      {c:'print("Tot ziens!")', out:"Tot ziens!"}] } };
+function kzStappen(P,v){
+  const R=P.regels.map(r=>({...r,ind:r.c.match(/^ */)[0].length,soort:(r.c.trim().match(/^(if|elif|else)\b/)||[])[1]||"doe"}));
+  const st=[], mem={}, out=[]; let skip=false;
+  const snap=o=>{ st.push({...o,skip,mem:{...mem},out:[...out]}); skip=false };
+  const blok=(van,tot)=>{ let i=van;
+    while(i<tot){ const r=R[i];
+      if(r.soort==="if"){ const ind=r.ind; let j=i, gekozen=false, nVoor=0;
+        while(j<tot&&R[j].ind===ind&&(j===i?R[j].soort==="if":R[j].soort==="elif"||R[j].soort==="else")){
+          let e=j+1; while(e<tot&&R[e].ind>ind) e++;
+          const volg=e<tot&&R[e].ind===ind&&(R[e].soort==="elif"||R[e].soort==="else")?R[e].soort:"";
+          if(!gekozen){ const res=R[j].soort==="else"?true:!!R[j].cond(v);
+            snap({r:j,soort:R[j].soort,res,toon:R[j].toon?R[j].toon(v):"",volg,nVoor,binnen:ind>0}); nVoor++;
+            if(res){ gekozen=true; blok(j+1,e) } }
+          else skip=true;
+          j=e }
+        i=j }
+      else { if(r.set) mem[r.set]=r.w?r.w(v):String(v[r.set]); if(r.out) out.push(r.out); snap({r:i,soort:"doe"}); i++ } } };
+  blok(0,R.length);
+  return {R,st} }
+function kzTekst(R,s,v,laatste){ const r=R[s.r]; let t="";
+  if(s.skip) t+=`Python slaat de rest van de keuze erboven over: hij stopt bij de eerste voorwaarde die <b class="kz-t">True</b> is. `;
+  if(s.soort==="if"||s.soort==="elif"){
+    if(s.binnen&&s.soort==="if") t+=`Dit is een keuze <b>in</b> een keuze. Python komt hier alleen omdat de buitenste keuze hem hierheen stuurde. `;
+    t+=(s.soort==="elif"?`De voorwaarde erboven was <b class="kz-f">False</b>. Daarom controleert Python nu de <code>elif</code>: `:`Python controleert de voorwaarde: `)+`<code>${esc(s.toon)}</code> is ${s.res?'<b class="kz-t">True</b>':'<b class="kz-f">False</b>'}. `;
+    t+=s.res?`Python voert de regels uit die hieronder inspringen.`:s.volg?`Python slaat de regels eronder over en gaat naar de <code>${s.volg}</code>.`:`Python slaat de regels eronder over.` }
+  else if(s.soort==="else") t+=`${s.nVoor>1?"Alle voorwaarden erboven waren":"De voorwaarde erboven was"} <b class="kz-f">False</b>. <code>else</code> heeft geen voorwaarde: Python voert de regels uit die eronder inspringen.`;
+  else if(r.t) t+=r.t(v);
+  else if(r.out) t+=r.ind>0?`Deze regel springt in onder de keuze die Python koos, dus Python voert hem uit. Op het scherm verschijnt <b>${esc(r.out)}</b>.`:`Deze regel springt <b>niet</b> in: hij hoort niet bij de keuze. Python voert hem <b>altijd</b> uit. Op het scherm verschijnt <b>${esc(r.out)}</b>.`;
+  if(laatste) t+=`<br><b>Klaar!</b> De doorstreepte regels heeft Python overgeslagen. Kies bovenaan een andere invoer en kijk welke regels Python dan uitvoert.`;
+  return t }
+function kzHTML(id,keuze,stap){ const P=KZ_PROG[id], k=P.kies[keuze], {R,st}=kzStappen(P,k.v); stap=Math.max(0,Math.min(st.length-1,stap)); const s=st[stap];
+  const gezien=new Set(st.slice(0,stap+1).map(x=>x.r)), ooit=new Set(st.map(x=>x.r));
+  const code=R.map((r,i)=>`<div class="vl-r ${i===s.r?"nu":gezien.has(i)?"ged":!ooit.has(i)&&i<s.r?"skip":""}"><span class="nr">${i+1}</span><span>${esc(r.c)||" "}</span></div>`).join("");
+  const dozen=P.vars.map(n=>`<div class="vl-doos ${n in s.mem?"":"leeg"}"><span class="naam">${n}</span><span class="waarde">${n in s.mem?esc(s.mem[n]):""}</span></div>`).join("");
+  const vw=s.soort==="if"||s.soort==="elif"?`<div class="kz-vw"><code>${esc(s.toon)}</code> → ${s.res?'<b class="kz-t">True</b>':'<b class="kz-f">False</b>'}</div>`:s.soort==="else"?`<div class="kz-vw"><code>else</code>: geen voorwaarde</div>`:`<div class="kz-vw leeg">Op deze regel wordt niets gecontroleerd.</div>`;
+  return `<div class="vl-kies">${P.kiesLabel} ${P.kies.map((o,i)=>`<button type="button" data-kz-kies="${i}" class="${i===keuze?"aan":""}">${esc(o.t)}</button>`).join("")}</div>
+  <div class="vl-grid"><div class="vl-code">${code}</div>
+  <div class="vl-mem"><div><div class="vl-kop">Geheugen van Python</div><div class="kz-dozen">${dozen}</div></div>
+    <div><div class="vl-kop">Voorwaarde</div>${vw}</div>
+    <div><div class="vl-kop">Uitvoer op het scherm</div><div class="kz-uit">${s.out.map(esc).join("<br>")||"&nbsp;"}</div></div></div></div>
+  <div class="vl-uitleg">${kzTekst(R,s,k.v,stap===st.length-1)}</div>
+  <div class="vl-knoppen"><button type="button" class="btn secondary" data-kz-stap="-1" ${stap===0?"disabled":""}>◀ Vorige</button><button type="button" class="btn" data-kz-stap="1" ${stap===st.length-1?"disabled":""}>Volgende stap ▶</button><span class="tel">Stap ${stap+1} van ${st.length}</span></div>` }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-kz-stap],[data-kz-kies]"); if(!b) return; const root=b.closest(".kzles"); if(!root) return;
+  let stap=+root.dataset.stap||0, keuze=+root.dataset.keuze||0;
+  if(b.dataset.kzKies!=null){ keuze=+b.dataset.kzKies; stap=0 } else stap=stap+ +b.dataset.kzStap;
+  root.dataset.stap=Math.max(0,stap); root.dataset.keuze=keuze; root.innerHTML=kzHTML(root.dataset.prog,keuze,Math.max(0,stap)) });
+const kzLes=id=>`<div class="varles kzles" data-prog="${id}" data-stap="0" data-keuze="0">${kzHTML(id,0,0)}</div>`;
+const KZ_TIPS=`<ol class="afspr">
+<li><b>Zeg het eerst in gewone taal.</b> <i>Als de kleur rood is, rijd 2 vakken. Anders rijd 6 vakken.</i> Vertaal dan: <i>als</i> → <code>if</code>, <i>is gelijk aan</i> → <code>==</code>, <i>anders als</i> → <code>elif</code>, <i>anders</i> → <code>else</code>.</li>
+<li><b>Een dubbele punt na <code>if</code>, <code>elif</code> en <code>else</code>.</b><br><span class="ok">if kleur == "rood":</span><span class="nok">if kleur == "rood"</span></li>
+<li><b>Alles wat bij de keuze hoort, springt in</b> (4 spaties of Tab). Een regel die niet inspringt, wordt altijd uitgevoerd.</li>
+<li><b>Vergelijken doe je met <code>==</code></b>, bewaren met <code>=</code>.<br><span class="ok">if antwoord == "J":</span><span class="nok">if antwoord = "J":</span></li>
+<li><b>Tekst tussen aanhalingstekens, en hoofdletters tellen.</b> <code>"Ja"</code> is niet hetzelfde als <code>"ja"</code>.</li>
+<li><b>Lees je een getal?</b> Zet het om met <code>int()</code> of <code>float()</code> voor je het vergelijkt met <code>&lt;</code> of <code>&gt;</code>.</li>
+<li><b><code>else</code> heeft nooit een voorwaarde.</b> Het vangt alle andere gevallen op.<br><span class="ok">else:</span><span class="nok">else punten &lt; 10:</span></li>
+<li><b>Bij <code>elif</code> telt de volgorde.</b> Python controleert van boven naar onder en stopt bij de eerste voorwaarde die <code>True</code> is. Zet de strengste voorwaarde bovenaan.</li>
+<li><b>Een keuze in een keuze</b> springt 4 spaties verder in, de regels eronder nog eens 4.<br><span class="ok">if lid == "J":<br>&nbsp;&nbsp;&nbsp;&nbsp;if leeftijd &lt; 15:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prijs = 5</span></li>
+<li><b>Test elke route</b> door je programma minstens één keer, en test de <b>grenzen</b>: bij <code>leeftijd &lt; 15</code> test je 14 én 15.</li>
+</ol>`;
+
 /* ---------------- THEORIE ----------------
    Elke les: intro, delen (uitleg), quiz, oefeningen en spiekbriefje. Ook de theorie krijgt punten en wordt verstuurd. */
 const THEORIE=[
@@ -4291,7 +4449,145 @@ print(bool(478))       <span class="uit"># True</span></pre>
       tests:[{invoer:["Sara","15","1.65"],getallen:[16,1.65],woorden:[["sara"]],aantalInvoer:3},{invoer:["Tom","12","1.5"],getallen:[13,1.5],woorden:[["tom"]],aantalInvoer:3}],
       moet:[[/int\s*\(\s*input/,"Zet de leeftijd om naar een geheel getal met int(input(...))."],[/float\s*\(\s*input/,"Zet de lengte om naar een kommagetal met float(input(...))."]],
       tip:"Een naam is tekst: niet omzetten. De leeftijd is een geheel getal: int(input(...)). De lengte is een kommagetal: float(input(...)). Volgend jaar = leeftijd + 1.",
-      oplossing:'naam = input("Hoe heet je? ")\nleeftijd = int(input("Hoe oud ben je? "))\nlengte = float(input("Hoe groot ben je in meter? "))\nprint(naam, "is", leeftijd, "jaar en", lengte, "m groot.")\nprint("Volgend jaar is", naam, leeftijd + 1, "jaar.")' } ] }
+      oplossing:'naam = input("Hoe heet je? ")\nleeftijd = int(input("Hoe oud ben je? "))\nlengte = float(input("Hoe groot ben je in meter? "))\nprint(naam, "is", leeftijd, "jaar en", lengte, "m groot.")\nprint("Volgend jaar is", naam, leeftijd + 1, "jaar.")' } ] },
+{ id:"keuzes", icoon:"🔀", titel:"Keuzes: if, else en elif", formTitel:"Theorie - Keuzes", sub:"Laat Python kiezen: als … dan … anders …",
+  intro:`<p>Tot nu toe voerde Python <b>elke</b> regel uit, van boven naar onder. Maar vaak moet een programma <b>kiezen</b>: is het licht groen, dan rijdt de auto. Anders stopt hij. Met <code>if</code>, <code>else</code> en <code>elif</code> laat je Python kiezen welke regels hij uitvoert.</p>
+    <div class="kz-split"><div class="kz-vraag">Is het licht groen?</div><div class="kz-takken"><div class="kz-tak ja"><b class="kz-t">True</b> de auto rijdt</div><div class="kz-tak nee"><b class="kz-f">False</b> de auto stopt</div></div></div>
+    <div class="th-regel"><code><b class="n">if</b> <b class="is">licht == "groen"</b><b class="w">:</b></code><div><span class="n">als</span><span class="is">de voorwaarde: True of False</span><span class="w">de dubbele punt</span></div></div>`,
+  delen:[
+    { titel:"if: als … dan …", html:()=>`<p>Een <code>if</code> stelt Python een vraag: de <b>voorwaarde</b>. Het antwoord is altijd <code>True</code> (waar) of <code>False</code> (onwaar). Alleen bij <code>True</code> voert Python de regels uit die eronder <b>inspringen</b>.</p>
+      <div class="kz-anat"><pre><span class="k">if</span> <span class="v">temperatuur &gt; 25</span><span class="d">:</span>
+<span class="b">    print("Neem een petje mee!")</span>
+print("Fijne dag!")</pre>
+      <ul><li><span class="k">if</span> betekent <i>als</i>.</li>
+        <li><span class="v">De voorwaarde</span> is een vraag waarop Python <code>True</code> of <code>False</code> antwoordt.</li>
+        <li><span class="d">De dubbele punt</span> <code>:</code> sluit de voorwaarde af. Vergeet hem niet!</li>
+        <li><span class="b">Alles wat inspringt</span> (4 spaties of Tab) hoort bij de <code>if</code>.</li>
+        <li>De laatste regel springt <b>niet</b> in: die voert Python <b>altijd</b> uit.</li></ul></div>
+      <div class="dt-tabel"><table><tr><th>Bij temperatuur = 30</th><th>Bij temperatuur = 18</th></tr><tr><td><code>30 &gt; 25</code> is <b class="kz-t">True</b><pre style="margin:6px 0 0">Neem een petje mee!
+Fijne dag!</pre></td><td><code>18 &gt; 25</code> is <b class="kz-f">False</b><pre style="margin:6px 0 0">Fijne dag!</pre></td></tr></table></div>
+      <h4 style="margin:16px 0 4px">Vergelijken: de vergelijkingsoperatoren</h4>
+      <div class="dt-tabel"><table><tr><th>Operator</th><th>Betekenis</th><th>Voorbeeld</th><th>Uitkomst</th></tr>
+        <tr><td><code>==</code></td><td>is gelijk aan</td><td><code>5 == 5</code><br><code>"Ja" == "ja"</code></td><td><code>True</code><br><code>False</code>: hoofdletters tellen!</td></tr>
+        <tr><td><code>!=</code></td><td>is niet gelijk aan</td><td><code>"rood" != "blauw"</code></td><td><code>True</code></td></tr>
+        <tr><td><code>&lt;</code></td><td>is kleiner dan</td><td><code>15 &lt; 15</code></td><td><code>False</code></td></tr>
+        <tr><td><code>&lt;=</code></td><td>is kleiner dan of gelijk aan</td><td><code>15 &lt;= 15</code></td><td><code>True</code></td></tr>
+        <tr><td><code>&gt;</code></td><td>is groter dan</td><td><code>20 &gt; 8</code></td><td><code>True</code></td></tr>
+        <tr><td><code>&gt;=</code></td><td>is groter dan of gelijk aan</td><td><code>7 &gt;= 10</code></td><td><code>False</code></td></tr></table></div>
+      <div class="box">⚠️ <b><code>=</code> of <code>==</code>?</b> Met één <code>=</code> <b>bewaar</b> je iets in een variabele: <code>kleur = "rood"</code>. Met twee <code>==</code> <b>vergelijk</b> je: <code>if kleur == "rood":</code>. In een voorwaarde gebruik je dus altijd <code>==</code>.</div>
+      <div class="box">⚠️ <b>Let op de grenzen.</b> <code>&lt;</code> en <code>&lt;=</code> verschillen maar bij één getal: <code>15 &lt; 15</code> is <code>False</code>, <code>15 &lt;= 15</code> is <code>True</code>. Lees de opdracht goed: <i>jonger dan 15</i> is <code>&lt; 15</code>, <i>15 of meer</i> is <code>&gt;= 15</code>.</div>` },
+    { titel:"if en else: kies tussen twee mogelijkheden", html:()=>`<p>Met <code>else</code> (<i>anders</i>) zeg je wat Python moet doen als de voorwaarde <code>False</code> is. Zo voert Python altijd <b>precies één</b> van de twee blokken uit.</p>
+      <div class="kz-taal"><div><div class="vl-kop">1. Zeg het eerst in gewone taal</div><p style="margin:4px 0"><i><b>Als</b> de kleur rood <b>is</b>, rijd 2 vakken.<br><b>Anders</b> rijd 6 vakken.</i></p>
+        <div class="vl-kop" style="margin-top:10px">Vertaal woord per woord</div><p style="margin:4px 0">als → <code>if</code><br>is gelijk aan → <code>==</code><br>anders → <code>else</code></p></div>
+      <div><div class="vl-kop">2. Vertaal naar Python</div><pre>kleur = kraan.lees_kleur()
+kraan.pak()
+if kleur == "rood":
+    kraan.rechts(2)
+else:
+    kraan.rechts(6)
+kraan.zet()</pre></div></div>
+      <ul><li><code>else</code> heeft <b>geen voorwaarde</b>: het vangt alle andere gevallen op (blauw, groen, geel …).</li>
+        <li>Ook na <code>else</code> komt een <b>dubbele punt</b>, en de regels eronder springen in.</li>
+        <li><code>else</code> staat recht onder zijn <code>if</code>: even ver ingesprongen.</li>
+        <li>Wat de kraan altijd doet (<code>pak()</code> en <code>zet()</code>), staat vóór of na de keuze, niet erin.</li></ul>` },
+    { titel:"elif: meer dan twee mogelijkheden", html:()=>`<p>Zijn er <b>meer dan twee</b> mogelijkheden? Gebruik dan <code>elif</code>: dat betekent <i>anders als</i>. Je mag zoveel <code>elif</code>'s gebruiken als je nodig hebt. Op het einde vangt <code>else</code> de rest op.</p>
+      <div class="box">💡 Python controleert de voorwaarden <b>van boven naar onder</b> en <b>stopt bij de eerste die <code>True</code> is</b>. De rest van de keuze slaat hij over, ook als die voorwaarden ook <code>True</code> zouden zijn.</div>
+      <p>Klik op <b>Volgende stap</b> en kijk welke regels Python uitvoert. Kies daarna bovenaan een ander aantal punten.</p>${kzLes("punten")}
+      <h4 style="margin:16px 0 4px">De volgorde is belangrijk</h4>
+      <div class="kz-taal"><div><div class="vl-kop">✘ Verkeerde volgorde</div><pre>if punten &gt;= 10:
+    print("Geslaagd.")
+elif punten &gt;= 16:
+    print("Heel goed!")</pre><p style="margin:4px 0;font-size:15px">Bij 18 punten is <code>18 &gt;= 10</code> al <code>True</code>. Python toont <i>Geslaagd.</i> en komt nooit bij <i>Heel goed!</i></p></div>
+      <div><div class="vl-kop">✔ Juiste volgorde</div><pre>if punten &gt;= 16:
+    print("Heel goed!")
+elif punten &gt;= 10:
+    print("Geslaagd.")</pre><p style="margin:4px 0;font-size:15px">Zet de <b>strengste</b> voorwaarde bovenaan.</p></div></div>` },
+    { titel:"Een keuze in een keuze", html:()=>`<p>Binnen een <code>if</code> of een <code>else</code> mag je opnieuw een keuze maken. Dat heet een <b>geneste keuze</b>: een <code>if</code> … <code>else</code> in een <code>if</code> … <code>else</code>. De binnenste keuze springt <b>4 spaties verder</b> in, en de regels daaronder nog eens 4. Python komt alleen bij de binnenste keuze als de buitenste keuze hem daarheen stuurt.</p>
+      <p>Klik op <b>Volgende stap</b> en volg de route door het programma. Probeer daarna de andere invoer. Wat gebeurt er bij <i>ja en 10</i>?</p>${kzLes("genest")}
+      <div class="box">🧪 <b>Test elke route.</b> Dit programma heeft 4 routes (Antwoord 1, 2, 3 en 4). Je hebt dus minstens <b>4 testen</b> nodig om te weten dat het altijd werkt. Test ook de <b>grenzen</b>: bij <code>aantal &lt; 0</code> test je <code>-1</code> én <code>0</code>.</div>
+      <h4 style="margin:16px 0 4px">Probeer het zelf</h4><p style="margin:0">Voer dit programma uit met verschillende invoer en verander gerust de code. Dit telt niet mee voor je punten.</p><div class="kz-probeer"></div>`,
+      na:k=>{ const t=TH("keuzes");
+        k.querySelector(".kz-probeer").appendChild(codeBlok({waarde:t.probeer??'leeftijd = int(input("Hoe oud ben je? "))\nlid = input("Ben je lid (J/N)? ")\n\nif lid == "J":\n    if leeftijd < 15:\n        prijs = 5\n    else:\n        prijs = 7\nelse:\n    if leeftijd < 15:\n        prijs = 8\n    else:\n        prijs = 10\nprint("De prijs voor het ticket is", prijs, "euro.")', onCode:v=>{t.probeer=v;save()}, invoer:t.probeerIn??"14\nJ", onInvoer:v=>{t.probeerIn=v;save()}})) } } ],
+  spiek:{ titel:"Zo schrijf je een keuze", html:KZ_TIPS },
+  quizTitel:"Test jezelf: keuzes", quizUitleg:"Lees de code en kies het juiste antwoord.",
+  quiz:[
+    { koppel:{links:["==","!=","<=",">"], klasse:"kz-op", leeg:"Kies eerst bij elke operator een betekenis.", rechts:["is groter dan","is gelijk aan","is kleiner dan of gelijk aan","is niet gelijk aan"], juist:[1,3,2,0]}, q:"Combineer de operator met de juiste betekenis.",
+      uitleg:"Kijk nog eens naar de tabel in deel 1", uitlegJuist:"== is gelijk aan, != is niet gelijk aan, <= is kleiner dan of gelijk aan en > is groter dan." },
+    { code:'x = 5\nif x > 3:\n    print("A")\nprint("B")', q:"Wat toont dit programma?", opties:["A","B","A\nB","Niets"], juist:2,
+      uitleg:"5 > 3 is True, dus Python toont A. De laatste regel springt niet in: die voert Python altijd uit. Daarom verschijnt daarna ook B." },
+    { code:'x = 2\nif x > 3:\n    print("A")\nprint("B")', q:"Wat toont dit programma?", opties:["A","B","A\nB","Niets"], juist:1,
+      uitleg:"2 > 3 is False, dus Python slaat print(\"A\") over. De laatste regel springt niet in en wordt altijd uitgevoerd: Python toont B." },
+    { code:'if kleur = "rood":\n    kraan.rechts(2)', q:"Wat is er fout aan deze code?", opties:["De dubbele punt ontbreekt","= moet == zijn","rood moet zonder aanhalingstekens","Er is niets fout"], juist:1,
+      uitleg:"In een voorwaarde vergelijk je, en vergelijken doe je met ==. Met één = bewaar je iets in een variabele." },
+    { code:'leeftijd = 16\nif leeftijd >= 18:\n    print("Volwassen")\n    print("Je mag stemmen")\nprint("Klaar")', q:"Wat toont dit programma?", opties:["Volwassen\nJe mag stemmen\nKlaar","Je mag stemmen\nKlaar","Klaar","Niets"], juist:2,
+      uitleg:"Beide print-regels springen in: ze horen allebei bij de if. 16 >= 18 is False, dus Python slaat ze allebei over en toont alleen Klaar." },
+    { code:'antwoord = "Ja"\nif antwoord == "ja":\n    print("Oké")\nelse:\n    print("Jammer")', q:"Wat toont dit programma?", opties:["Oké","Jammer","Oké\nJammer","Een foutmelding"], juist:1,
+      uitleg:"Hoofdletters tellen. \"Ja\" is niet hetzelfde als \"ja\", dus de voorwaarde is False en Python voert de else uit: Jammer." },
+    { q:"Welke regel is fout?", opties:["if punten >= 10:","elif punten >= 5:","else punten < 5:","else:"], juist:2,
+      uitleg:"else heeft nooit een voorwaarde. Het vangt alle andere gevallen op: je schrijft gewoon else:" },
+    { code:'punten = 90\nif punten >= 60:\n    print("Goed.")\nelif punten >= 80:\n    print("Uitstekend.")\nelse:\n    print("Onvoldoende.")', q:"Wat toont dit programma?", opties:["Goed.","Uitstekend.","Goed.\nUitstekend.","Onvoldoende."], juist:0,
+      uitleg:"Python stopt bij de eerste voorwaarde die True is. 90 >= 60 is al True, dus Python toont Goed en slaat de elif over. Wil je Uitstekend, zet dan punten >= 80 bovenaan." },
+    { code:'temperatuur = 20\nif temperatuur < 10:\n    print("Koud")\nelif temperatuur < 20:\n    print("Fris")\nelse:\n    print("Warm")', q:"Wat toont dit programma?", opties:["Koud","Fris","Warm","Fris\nWarm"], juist:2,
+      uitleg:"Let op de grens: 20 < 20 is False. Ook 20 < 10 is False, dus Python voert de else uit: Warm." },
+    { code:KZ_PROG.genest.regels.map(r=>r.c).join("\n"), vooraf:"De gebruiker typt J en daarna -10.", q:"Wat toont dit programma?", opties:["Antwoord 1\nTot ziens!","Antwoord 2\nTot ziens!","Antwoord 3\nTot ziens!","Tot ziens!"], juist:0,
+      uitleg:"Volg de route. \"J\" == \"J\" is True, dus Python gaat naar de bovenste keuze binnenin. Daar is -10 < 0 True: Antwoord 1. Tot ziens! springt niet in en verschijnt altijd." },
+    { code:KZ_PROG.genest.regels.map(r=>r.c).join("\n"), vooraf:"De gebruiker typt N en daarna 0.", q:"Wat toont dit programma?", opties:["Antwoord 2\nTot ziens!","Antwoord 3\nTot ziens!","Antwoord 4\nTot ziens!","Tot ziens!"], juist:2,
+      uitleg:"Volg de route. \"N\" == \"J\" is False, dus Python gaat naar de else en de keuze daarbinnen. 0 < 0 is False: Antwoord 4." },
+    { code:KZ_PROG.genest.regels.map(r=>r.c).join("\n"), vooraf:"De gebruiker typt ja en daarna 10.", q:"Wat toont dit programma?", opties:["Antwoord 2\nTot ziens!","Antwoord 3\nTot ziens!","Antwoord 4\nTot ziens!","Tot ziens!"], juist:2,
+      uitleg:"Hoofdletters en hele woorden tellen. \"ja\" is niet gelijk aan \"J\", dus Python gaat naar de else. 10 < 0 is False: Antwoord 4." },
+    { code:KZ_PROG.genest.regels.map(r=>r.c).join("\n"), q:"Hoeveel testen heb je minstens nodig om elke route door dit programma één keer te testen?", opties:["2","3","4","6"], juist:2,
+      uitleg:"Tel de routes. Er zijn 4 print-regels met een antwoord (Antwoord 1 tot 4), dus 4 routes: je hebt minstens 4 testen nodig." },
+    { code:'leeftijd = int(input("Hoe oud ben je? "))\nlid = input("Ben je lid? Ja/Nee ")\nif lid == "J":\n    if leeftijd < 15:\n        prijs = 5\n    else:\n        prijs = 7\nelse:\n    if leeftijd < 15:\n        prijs = 8\n    else:\n        prijs = 10\nprint("De prijs voor het ticket is", prijs)', vooraf:"De gebruiker typt 14 en Ja. Het programma toont: De prijs voor het ticket is 8. Dat klopt niet: een lid van 14 betaalt 5.", q:"Waar zit de fout?", opties:["14 is niet kleiner dan 15","De gebruiker typt Ja, maar het programma vergelijkt met \"J\"","prijs = 8 moet prijs = 5 zijn","print() moet inspringen"], juist:1,
+      uitleg:"Kijk naar de vraag en de voorwaarde. De gebruiker typt Ja, maar de voorwaarde is lid == \"J\". \"Ja\" is niet gelijk aan \"J\", dus Python gaat naar de else. Verbeter: if lid == \"Ja\":" } ],
+  oefeningen:[
+    { id:"o1", titel:"Het wachtwoord", eenvoudig:true,
+      html:`<p>Dit programma vraagt een wachtwoord. Is het wachtwoord <code>python</code>, dan toont het <i>Welkom!</i> Anders toont het <i>Fout wachtwoord.</i> Alleen de <b>voorwaarde</b> na <code>if</code> ontbreekt nog. Vul ze aan.</p>`,
+      starter:'wachtwoord = input("Geef het wachtwoord: ")\n\n# Vul de voorwaarde aan.\nif :\n    print("Welkom!")\nelse:\n    print("Fout wachtwoord.")',
+      invoer:"python", invoerNamen:["wachtwoord"],
+      tests:[{invoer:["python"],woorden:[["welkom"]],nietWoorden:["fout"]},{invoer:["geheim"],woorden:[["fout"]],nietWoorden:["welkom"]},{invoer:["Python"],woorden:[["fout"]],nietWoorden:["welkom"],tip:"Hoofdletters tellen: Python is niet hetzelfde als python."}],
+      moet:[[/^\s*if\s+wachtwoord\s*==\s*(["'])python\1\s*:/m,"Vergelijk de variabele met de tekst: if wachtwoord == \"python\": (twee isgelijktekens, python tussen aanhalingstekens)."]],
+      tip:"Een voorwaarde vergelijkt twee dingen: de variabele wachtwoord en de tekst \"python\". Vergelijken doe je met ==, en tekst staat tussen aanhalingstekens.",
+      oplossing:'wachtwoord = input("Geef het wachtwoord: ")\n\n# Vul de voorwaarde aan.\nif wachtwoord == "python":\n    print("Welkom!")\nelse:\n    print("Fout wachtwoord.")' },
+    { id:"e1", titel:"Zoek de 3 fouten",
+      html:`<p>Dit programma moet bij een <b>groen</b> licht <i>Je mag rijden.</i> tonen en anders <i>Stop!</i> Klik op <b>▶ Uitvoeren</b>: het werkt niet. Er staan <b>3 fouten</b> in. Zoek en verbeter ze.</p>`,
+      starter:'licht = input("Welke kleur heeft het licht? ")\nif licht = "groen"\nprint("Je mag rijden.")\nelse:\n    print("Stop!")',
+      invoer:"groen", invoerNamen:["licht"],
+      tests:[{invoer:["groen"],woorden:[["mag rijden"]],nietWoorden:["stop"]},{invoer:["rood"],woorden:[["stop"]],nietWoorden:["mag rijden"]},{invoer:["oranje"],woorden:[["stop"]],nietWoorden:["mag rijden"]}],
+      moet:[[/^\s*if\s+licht\s*==\s*"groen"\s*:/m,"Kijk naar de regel met if: vergelijk met == en sluit af met een dubbele punt."]],
+      tip:"Controleer de regel met if: vergelijk je met == en staat er een dubbele punt op het einde? En springt de regel eronder in?",
+      oplossing:'licht = input("Welke kleur heeft het licht? ")\nif licht == "groen":\n    print("Je mag rijden.")\nelse:\n    print("Stop!")' },
+    { id:"e2", titel:"Geslaagd of niet",
+      html:`<p>Vraag met <code>input()</code> hoeveel punten op 20 iemand heeft. Bij <b>10 of meer</b> toont het programma <i>Geslaagd!</i> Anders toont het <i>Niet geslaagd.</i></p>`,
+      starter:'', invoer:"14", invoerNamen:["punten"],
+      fouten:[[/not supported between instances of 'str'/,"In punten zit nog tekst. Tekst kan je niet vergelijken met een getal: zet de invoer om met int()."]],
+      tests:[{invoer:["14"],woorden:[["geslaagd"]],nietWoorden:["niet"]},{invoer:["7"],woorden:[["niet geslaagd"]]},{invoer:["10"],woorden:[["geslaagd"]],nietWoorden:["niet"],tip:"Met precies 10 punten ben je geslaagd: > of >= ?"},{invoer:["9"],woorden:[["niet geslaagd"]],tip:"Met 9 punten ben je niet geslaagd."}],
+      moet:[[/input\s*\(/,"Vraag de punten met input()."],[/int\s*\(/,"Zet de invoer om naar een getal met int()."],[/^\s*if\b/m,"Gebruik een if."],[/^\s*else\b/m,"Gebruik een else voor ‘Niet geslaagd.’"]],
+      tip:"punten = int(input(\"Hoeveel punten op 20? \")). Daarna: if punten >= 10: … else: …",
+      oplossing:'punten = int(input("Hoeveel punten op 20? "))\nif punten >= 10:\n    print("Geslaagd!")\nelse:\n    print("Niet geslaagd.")' },
+    { id:"e3", titel:"Het weerbericht",
+      html:`<p>Vraag met <code>input()</code> de temperatuur (een geheel getal). Toon dan:</p><ul><li>lager dan <b>10</b> graden: <i>Het is koud.</i></li><li>lager dan <b>20</b> graden: <i>Het is fris.</i></li><li>anders: <i>Het is warm.</i></li></ul>`,
+      starter:'', invoer:"15", invoerNamen:["temperatuur"],
+      fouten:[[/not supported between instances of 'str'/,"In temperatuur zit nog tekst. Zet de invoer om met int()."]],
+      tests:[{invoer:["5"],woorden:[["koud"]],nietWoorden:["fris","warm"]},{invoer:["15"],woorden:[["fris"]],nietWoorden:["koud","warm"]},{invoer:["25"],woorden:[["warm"]],nietWoorden:["koud","fris"]},{invoer:["10"],woorden:[["fris"]],nietWoorden:["koud","warm"],tip:"10 graden is niet lager dan 10: het is fris."},{invoer:["20"],woorden:[["warm"]],nietWoorden:["koud","fris"],tip:"20 graden is niet lager dan 20: het is warm."}],
+      moet:[[/input\s*\(/,"Vraag de temperatuur met input()."],[/^\s*elif\b/m,"Drie mogelijkheden: gebruik if, elif en else."]],
+      tip:"Controleer eerst de laagste grens: if temperatuur < 10: … elif temperatuur < 20: … else: …",
+      oplossing:'temperatuur = int(input("Hoeveel graden is het? "))\nif temperatuur < 10:\n    print("Het is koud.")\nelif temperatuur < 20:\n    print("Het is fris.")\nelse:\n    print("Het is warm.")' },
+    { id:"e4", titel:"De volgorde klopt niet",
+      html:`<p>Bij <b>90</b> procent toont dit programma <i>Voldoende</i> in plaats van <i>Uitstekend</i>. Waarom? Verbeter het programma. De regels: <b>85</b> of meer is <i>Uitstekend</i>, <b>70</b> of meer is <i>Goed</i>, <b>50</b> of meer is <i>Voldoende</i> en minder is <i>Onvoldoende</i>.</p>`,
+      starter:'score = int(input("Hoeveel procent heb je? "))\nif score >= 50:\n    print("Voldoende.")\nelif score >= 70:\n    print("Goed.")\nelif score >= 85:\n    print("Uitstekend.")\nelse:\n    print("Onvoldoende.")',
+      invoer:"90", invoerNamen:["score"],
+      tests:[{invoer:["90"],woorden:[["uitstekend"]],nietWoorden:["voldoende","goed"]},{invoer:["75"],woorden:[["goed"]],nietWoorden:["voldoende","uitstekend"]},{invoer:["55"],woorden:[["voldoende"]],nietWoorden:["onvoldoende","goed","uitstekend"]},{invoer:["30"],woorden:[["onvoldoende"]],nietWoorden:["goed","uitstekend"]},{invoer:["85"],woorden:[["uitstekend"]],nietWoorden:["voldoende","goed"],tip:"85 procent is al Uitstekend."}],
+      moet:[[/^\s*elif\b/m,"Behoud de keuze met if, elif en else: verander alleen de volgorde."]],
+      tip:"Python stopt bij de eerste voorwaarde die True is. 90 >= 50 is al True. Zet de strengste voorwaarde (score >= 85) bovenaan.",
+      oplossing:'score = int(input("Hoeveel procent heb je? "))\nif score >= 85:\n    print("Uitstekend.")\nelif score >= 70:\n    print("Goed.")\nelif score >= 50:\n    print("Voldoende.")\nelse:\n    print("Onvoldoende.")' },
+    { id:"e5", titel:"Het ticket: een keuze in een keuze",
+      html:`<p>Vraag eerst de <b>leeftijd</b> en daarna of de bezoeker <b>lid</b> is (<code>J</code> of <code>N</code>). Toon dan de prijs, bv. <i>De prijs voor het ticket is 5 euro.</i></p><table class="api" style="max-width:420px"><tr><th></th><th>jonger dan 15</th><th>15 of ouder</th></tr><tr><td><b>lid (J)</b></td><td>5 euro</td><td>7 euro</td></tr><tr><td><b>geen lid</b></td><td>8 euro</td><td>10 euro</td></tr></table><p>Gebruik een <b>keuze in een keuze</b>: kies eerst op lid, en daarbinnen op de leeftijd.</p>`,
+      starter:'', invoer:"14\nJ", invoerNamen:["leeftijd","lid"],
+      fouten:[[/not supported between instances of 'str'/,"In leeftijd zit nog tekst. Zet de invoer om met int()."],[/name 'prijs' is not defined/,"De variabele prijs bestaat niet in elke route. Krijgt prijs in elk van de 4 blokken een waarde?"]],
+      tests:[{invoer:["14","J"],getallen:[5],verboden:[7,8,10]},{invoer:["15","J"],getallen:[7],verboden:[5,8,10],tip:"15 jaar is niet jonger dan 15."},{invoer:["14","N"],getallen:[8],verboden:[5,7,10]},{invoer:["15","N"],getallen:[10],verboden:[5,7,8]},{invoer:["30","J"],getallen:[7],verboden:[5,8,10]}],
+      moet:[[/input\s*\([\s\S]*input\s*\(/,"Vraag twee dingen met input(): eerst de leeftijd, dan of de bezoeker lid is."],[/^[ \t]+if\b/m,"Gebruik een keuze in een keuze: zet een if … else binnen je if en binnen je else."],[/^[ \t]+else\b/m,"Ook de keuze binnenin heeft een else."]],
+      tip:"Buiten: if lid == \"J\": … else: … Binnen elk van die twee: if leeftijd < 15: prijs = … else: prijs = … Toon de prijs na de keuze, zonder in te springen.",
+      oplossing:'leeftijd = int(input("Hoe oud ben je? "))\nlid = input("Ben je lid (J/N)? ")\nif lid == "J":\n    if leeftijd < 15:\n        prijs = 5\n    else:\n        prijs = 7\nelse:\n    if leeftijd < 15:\n        prijs = 8\n    else:\n        prijs = 10\nprint("De prijs voor het ticket is", prijs, "euro.")' } ] }
 ];
 const NAAM_AFSPRAAK=/^(Zet je naam als commentaar|Vervang ‘Voornaam Naam’|De eerste commentaarregel is altijd je naam)/;
 const TH=id=>{ const s=OS(); if(!s.theorie) s.theorie={}; return s.theorie[id]||(s.theorie[id]={quiz:{},oef:{}}) };
@@ -4323,14 +4619,14 @@ function renderTheorie(m,les){
   /* 2. quiz */
   const qk=$(`<div class="card"><div class="kicker">Deel ${++nrDeel}</div><h3>${les.quizTitel||"Test jezelf: wat toont Python?"}</h3><p>${les.quizUitleg||"Lees de code en kies wat je op het scherm ziet."} Fout? Lees de uitleg en probeer opnieuw.${OEFEN()?"":` Elke foute keuze kost ${fmt(THEORIE_KOST.quizFout)} punt.`}</p></div>`); m.appendChild(qk);
   les.quiz.forEach((v,k)=>{ const q=$(`<div class="th-quiz"><b>Vraag ${k+1}</b>${v.code?`<pre>${esc(v.code)}</pre>`:""}${v.vooraf?`<p style="margin:4px 0">${esc(v.vooraf)}</p>`:""}<div style="margin:6px 0"><b>${esc(v.q)}</b></div></div>`);
-    if(v.koppel){ const kp=$(`<div class="th-koppel"></div>`); v.koppel.links.forEach((l,i)=>{ kp.appendChild($(`<span class="dt-type dt-${esc(l)}">${esc(l)}</span>`));
+    if(v.koppel){ const kp=$(`<div class="th-koppel"></div>`); v.koppel.links.forEach((l,i)=>{ kp.appendChild($(`<span class="dt-type ${v.koppel.klasse||"dt-"+esc(l)}">${esc(l)}</span>`));
         kp.appendChild($(`<select data-i="${i}"><option value="">— kies —</option>${v.koppel.rechts.map((r,j)=>`<option value="${j}">${esc(r)}</option>`).join("")}</select>`)) }); q.appendChild(kp) }
     else v.opties.forEach((o,i)=>q.appendChild($(`<label class="opt"><input type="radio" name="th${k}" value="${i}"><span style="white-space:pre-line;font-family:ui-monospace,Consolas,monospace">${esc(o)}</span></label>`)));
     const act=$(`<div class="actions"><button class="btn">Controleer</button></div>`); q.appendChild(act); const f=$(`<div class="fb"></div>`); q.appendChild(f);
     const juist=()=>{ q.querySelectorAll(".th-koppel select").forEach(s=>{ s.value=v.koppel.juist[+s.dataset.i]; s.disabled=true; s.classList.add("right") });
       q.querySelectorAll(".opt").forEach(o=>{const i=+o.querySelector("input").value; o.querySelector("input").disabled=true; if(i===v.juist){o.classList.add("right");o.querySelector("input").checked=true}}); act.remove(); f.className="fb ok"; f.textContent="✔ Juist! "+(v.uitlegJuist||v.uitleg)+((t.quizFout[k]||0)?` (${t.quizFout[k]} ${t.quizFout[k]===1?"foute keuze":"foute keuzes"})`:"") };
     act.querySelector("button").onclick=()=>{ let goed;
-      if(v.koppel){ const sel=[...q.querySelectorAll(".th-koppel select")]; if(sel.some(x=>x.value==="")){f.className="fb info";f.textContent="Kies eerst bij elk datatype een betekenis.";return}
+      if(v.koppel){ const sel=[...q.querySelectorAll(".th-koppel select")]; if(sel.some(x=>x.value==="")){f.className="fb info";f.textContent=v.koppel.leeg||"Kies eerst bij elk datatype een betekenis.";return}
         goed=sel.every(x=>+x.value===v.koppel.juist[+x.dataset.i]) }
       else { const s=q.querySelector("input:checked"); if(!s){f.className="fb info";f.textContent="Kies eerst een antwoord.";return} goed=+s.value===v.juist }
       if(goed){ t.quiz[k]=true; save(); juist() } else { t.quizFout[k]=(t.quizFout[k]||0)+1; t.quiz[k]=false; save(); f.className="fb bad"; f.textContent="✘ Nog niet"+(OEFEN()?". ":" (−"+fmt(THEORIE_KOST.quizFout)+"). ")+v.uitleg.split(". ")[0]+". Kies opnieuw." }
@@ -4544,7 +4840,7 @@ function renderStart(m){
       const t=$(`<div class="wtegel" style="--wk:${info.kleur||"var(--brand)"}"><div class="w-kop"><span class="w-icoon">${info.icoon||""}</span><div><div class="w-naam">${esc(info.naam||g)}</div><div class="w-sub">${esc(info.sub||"")}</div></div><span class="tel">${telKlaar(lijst)}/${lijst.length}</span></div><div class="w-levels"></div></div>`);
       const lv=t.querySelector(".w-levels");
       lijst.forEach((o,i)=>{ const s=status(o), naam=o.titel.replace(/^.*? - /,"");
-        const b=$(`<button type="button" class="lvl ${s}"><span class="lvl-nr">${s==="verstuurd"?"✔":lvlNr(o,i)}</span><span class="lvl-t">${esc(naam)}</span>${o.lus?'<span class="lvl-lus" title="Met een while-lus">🔁 while</span>':""}${s==="verstuurd"?`<span class="lvl-c">${lvlC(o)}</span>`:s==="klaar"?'<span class="lvl-c mid">versturen</span>':s==="bezig"?'<span class="lvl-c mid">bezig</span>':""}</button>`);
+        const b=$(`<button type="button" class="lvl ${s}"><span class="lvl-nr">${s==="verstuurd"?"✔":lvlNr(o,i)}</span><span class="lvl-t">${esc(naam)}</span>${o.lus?'<span class="lvl-lus" title="Met een while-lus">🔁 while</span>':""}${o.genest?'<span class="lvl-lus kz-badge" title="Een keuze in een keuze">🔀 if in if</span>':""}${s==="verstuurd"?`<span class="lvl-c">${lvlC(o)}</span>`:s==="klaar"?'<span class="lvl-c mid">versturen</span>':s==="bezig"?'<span class="lvl-c mid">bezig</span>':""}</button>`);
         b.onclick=()=>open(o); lv.appendChild(b) });
       grid.appendChild(t) });
   }
