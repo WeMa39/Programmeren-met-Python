@@ -400,7 +400,7 @@ body.remmodus header a.editor,body.remmodus header a[href="index.html"]{display:
 .sp-pijlen button[disabled]{opacity:.35;cursor:not-allowed}
 .sp-pijlen button.aan{background:#ff5a5a55;border-color:#ff9a90}
 .sp-cel{cursor:pointer}
-.sp-dhsvg{flex:0 1 400px}
+.sp-dhsvg{flex:1 1 420px;max-width:580px}
 .sp-dhmelding{min-height:24px;font-size:15px}
 .sp-dhmelding.boem{color:#ff9a90;font-weight:700}
 .sp-dhmelding.feest{color:#6fd39b;font-weight:700}
@@ -2260,7 +2260,7 @@ bioscoop:B(`
     <line x1="140" y1="8" x2="140" y2="80" stroke="#b38600" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="70" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#5a3f00">KIND</text>
     <text x="70" y="54" text-anchor="middle" font-size="12" fill="#5a3f00">12 jaar of jonger</text>
-    <text x="70" y="75" text-anchor="middle" font-size="17" font-weight="800" fill="#c0392b">−50%</text>
+    <text x="70" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#c0392b">−50%</text>
     <text x="165" y="50" text-anchor="middle" font-size="22">🎬</text>
   </g>
   <g transform="translate(260,40)">
@@ -4833,7 +4833,7 @@ function codeBlok({waarde,onCode,invoer,onInvoer,controleer,uitvoeren}){
    ================================================================ */
 const SPEL={id:"herstart", titel:"Missie Herstart", formTitel:"Opfrisspel - Missie Herstart", icoon:"🚀",
   sub:"Datatypes, variabelen, operatoren, if/else en elif",
-  versie:2, finaleMax:4, pogingPunten:[1,0.5,0.25], maxFout:3};
+  versie:3, finaleMax:4, pogingPunten:[1,0.5,0.25], maxFout:3};
 
 function spelHash(s){ let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } return h>>>0 }
 function spelRng(seed){ let a=seed>>>0;
@@ -5116,7 +5116,7 @@ function spCodeHtml(code){ return `<pre class="sp-code">${esc(code)}</pre>` }
    een gevonden mijn ontmijnen kost 1 energie extra. Vlaggen zetten is gratis.
    BUG-bot loopt de kortste veilige weg en schuift na elk systeem op; zijn laatste stappen zet hij als
    jouw energie na de finale op is. Wie eerst bij de uitgang is, wint. */
-const DH={rijen:10, kol:12, mijnen:24, finaleFactor:2, botFrac:[0,0.16,0.32,0.48,0.63,0.78,0.9], ontmijnKost:1, terug:2, detStraal:2};
+const DH={rijen:14, kol:20, mijnen:50, finaleFactor:2, botFrac:[0,0.16,0.32,0.48,0.63,0.78,0.9], ontmijnKost:1, terug:2, detStraal:2};
 const DIRS=[[-1,0,"boven"],[0,1,"rechts"],[1,0,"onder"],[0,-1,"links"]];
 const dhK=(y,x)=>y+","+x;
 function spelVeld(seed){ const R=DH.rijen, C=DH.kol, start=[R-1,0], uit=[0,C-1];
@@ -5129,13 +5129,14 @@ function spelVeld(seed){ const R=DH.rijen, C=DH.kol, start=[R-1,0], uit=[0,C-1];
     while(q.length){ const [y,x]=q.shift(); for(const [dy,dx] of DIRS){ const a=y+dy,b=x+dx, k=dhK(a,b); if(a<0||b<0||a>=R||b>=C||mijnen.has(k)||k in vorig) continue; vorig[k]=[y,x]; q.push([a,b]) } }
     if(!(dhK(...uit) in vorig)) continue;
     const pad=[]; let c=uit; while(c){ pad.unshift(c); c=vorig[dhK(...c)] }
-    const L=pad.length-1; if(L>26) continue;
+    const L=pad.length-1; if(L>40) continue;
     const getal={}; for(let y=0;y<R;y++) for(let x=0;x<C;x++){ let n=0; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) if((dy||dx)&&mijnen.has(dhK(y+dy,x+dx))) n++; getal[dhK(y,x)]=n }
     return {R,C,start,uit,mijnen:[...mijnen],getal,pad,L} }
   return null }
 function spRace(g){ if(!g.race) g.race={pos:null,spoor:[],gebruikt:0,boem:[],ontmijnd:[],onthuld:[],open:[],vlag:[],detGebruikt:0}; return g.race }
 function spRaceStart(g,D){ const R=spRace(g); if(!R.pos){ R.pos=[...D.start]; R.spoor=[[...D.start]]; spOpen(R,D,D.start) } }
-function spOpen(R,D,[y,x]){ const st=[[y,x]];
+function spOpen(R,D,[y,x]){ const k=dhK(y,x); if(!R.open.includes(k)) R.open.push(k) }
+function spOpenOud(R,D,[y,x]){ const st=[[y,x]];
   while(st.length){ const [a,b]=st.pop(), k=dhK(a,b); if(R.open.includes(k)) continue; R.open.push(k);
     if(D.getal[k]===0&&!D.mijnen.includes(k)) for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const c=a+dy, d=b+dx, kk=dhK(c,d);
       if((dy||dx)&&c>=0&&d>=0&&c<D.R&&d<D.C&&!R.open.includes(kk)&&!D.mijnen.includes(kk)) st.push([c,d]) } } }
@@ -5161,7 +5162,7 @@ function spStap(g,D,ny,nx,teken){ const R=spRace(g); if(R.uit) return;
   if(mijn&&zicht){ R.ontmijnd.push(k); R.pos=[ny,nx]; R.spoor.push([ny,nx]); spOpen(R,D,[ny,nx]); teken("🧰 Mijn ontmijnd! (1 energie extra)") }
   else if(mijn){ R.boem.push(k); if(!R.open.includes(k)) R.open.push(k); const terug=Math.min(DH.terug-1,R.spoor.length-1); for(let t=0;t<terug;t++) R.spoor.pop(); R.pos=[...R.spoor[R.spoor.length-1]]; teken("💥 BOEM! Een verborgen mijn. Je wordt "+DH.terug+" vakjes teruggeblazen.",true) }
   else { R.pos=[ny,nx]; const i=R.spoor.findIndex(p=>dhK(...p)===k); if(i>=0) R.spoor.length=i+1; else R.spoor.push([ny,nx]); spOpen(R,D,[ny,nx]);
-    const n=D.getal[k]; teken(n?`Hier liggen ${n} ${n===1?"mijn":"mijnen"} rond je (ook schuin).`:"Geen mijnen rond dit vakje: de buurt gaat vanzelf open.") }
+    const n=D.getal[k]; teken(n?`Hier liggen ${n} ${n===1?"mijn":"mijnen"} rond je (ook schuin).`:"Geen mijnen rond dit vakje: alle vakjes ernaast zijn veilig.") }
   if(R.pos[0]===D.uit[0]&&R.pos[1]===D.uit[1]){ R.uit=true; R.uitNa=spLevelsKlaar(g); R.botBijUit=Math.round(D.L*DH.botFrac[Math.min(R.uitNa,6)]); teken("🎉 Je bent ontsnapt! BUG-bot kijkt jaloers toe.",false,true) }
   save() }
 function spDetector(g,D,teken){ const R=spRace(g); if(spDetectors(g)<1) return; R.detGebruikt++;
@@ -5169,7 +5170,7 @@ function spDetector(g,D,teken){ const R=spRace(g); if(spDetectors(g)<1) return; 
   save(); teken(n?`🔦 De detector vond ${n} ${n===1?"mijn":"mijnen"} in het gebied van 5 × 5 rond je.`:"🔦 Geen mijnen in het gebied van 5 × 5 rond je. Veilig!") }
 
 const DH_KLEUR=["","#1f5fd6","#1e8a3c","#c62828","#3a1f9e","#8a2a12","#00838f","#222","#666"];
-function spDoolhofPaneel(g,D){ spRaceStart(g,D); const R=spRace(g), Z=30, W=D.C*Z, H=D.R*Z;
+function spDoolhofPaneel(g,D){ spRaceStart(g,D); const R=spRace(g), Z=24, W=D.C*Z, H=D.R*Z;
   const paneel=$(`<div class="sp-dh"><div class="sp-dhsvg"></div><div class="sp-dhzij"><div class="sp-dhkop">💣 Mijnenveld-race</div><div class="sp-dhinfo"></div>
     <div class="sp-pijlen"><button type="button" class="vlagknop" title="Vlag-modus: klik op een vakje om een vlag te zetten of weg te halen">🚩</button><button type="button" data-d="0" aria-label="Omhoog">▲</button><button type="button" class="det" title="Mijnendetector">🔦</button><button type="button" data-d="3" aria-label="Links">◀</button><button type="button" data-d="2" aria-label="Omlaag">▼</button><button type="button" data-d="1" aria-label="Rechts">▶</button></div>
     <div class="sp-klein">Klik op een vakje naast je om te stappen, of gebruik de pijltjestoetsen. Rechtsklik (of 🚩) zet een vlag.</div>
@@ -5240,7 +5241,7 @@ function renderSpel(m){
       <ul style="margin:6px 0;padding-left:20px"><li>Elke opdracht is anders: kiezen, typen wat Python toont, koppelen, regels in volgorde zetten of de fout zoeken.</li>
       <li>Je krijgt <b>3 kansen</b> per opdracht. Juist bij de eerste poging is het meest waard en houdt je <b>🔥 combo</b> in leven.</li>
       <li>De <b>🔦 scanner</b> helpt je op weg, maar halveert de punten van die opdracht.</li>
-      <li><b>💣 Mijnenveld-race:</b> elk afgewerkt systeem geeft <b>energie</b> (6/6 = 6 stappen, de finale geeft er tot 8). Met die stappen loop je over het mijnenveld naar de uitgang 🚪 rechtsboven. Elk vakje waar je komt, toont hoeveel mijnen er rond liggen (ook schuin). Wie op een verborgen mijn stapt, wordt 2 vakjes teruggeblazen. Met een 🚩 vlag markeer je waar je denkt dat een mijn ligt. Een combo van 3 levert een 🔦 <b>mijnendetector</b> op. Een gevonden mijn ontmijnen kost 1 energie extra.</li>
+      <li><b>💣 Mijnenveld-race:</b> elk afgewerkt systeem geeft <b>energie</b> (6/6 = 6 stappen, de finale geeft er tot 8). Met die stappen loop je over het mijnenveld naar de uitgang 🚪 rechtsboven. Het veld is groot: pas met (bijna) alle opdrachten juist geraak je er net uit. Elk vakje waar je komt, toont hoeveel mijnen er rond liggen (ook schuin). Wie op een verborgen mijn stapt, wordt 2 vakjes teruggeblazen. Met een 🚩 vlag markeer je waar je denkt dat een mijn ligt. Een combo van 3 levert een 🔦 <b>mijnendetector</b> op. Een gevonden mijn ontmijnen kost 1 energie extra.</li>
       <li><b>🤖 BUG-bot</b> start op dezelfde plaats als jij en racet mee langs de kortste veilige weg en schuift na elk systeem op. Zijn laatste stappen zet hij als jouw energie na de finale op is. Ben jij eerst bij de uitgang? Dan win je!</li>
       <li>Iedereen krijgt <b>eigen getallen</b> en een andere volgorde van de antwoorden. Afkijken helpt dus niet.</li></ul>
       ${OEFEN()?`<div class="box">🏋️ Dit is een oefenronde met nieuwe getallen. Er wordt niets verstuurd.</div>`:`<div class="box">📊 Je cijfer: elke opdracht is 1 punt waard (1e poging 1, 2e 0,5, 3e 0,25), de finale 4 punten. Op het einde verstuur je je resultaat naar je leerkracht.</div>`}
