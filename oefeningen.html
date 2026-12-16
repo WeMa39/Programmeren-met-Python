@@ -310,6 +310,78 @@ body.remmodus header a.editor,body.remmodus header a[href="index.html"]{display:
 .rem-tag.focus{background:var(--bad-soft);color:var(--bad)}
 .rem-tag.extra{background:var(--brand-soft);color:var(--brand)}
 .rem-voorbeeld li{margin:3px 0}
+/* ---------- Opfrisspel: Missie Herstart ---------- */
+.hoofdtabs.vijf{grid-template-columns:repeat(5,1fr)}
+.hoofdtabs.vijf button{font-size:16px;padding:10px 8px}
+@media (max-width:760px){ .hoofdtabs.vijf{grid-template-columns:repeat(2,1fr)} }
+.sp-ruimte{background:radial-gradient(1.5px 1.5px at 12% 20%,#fff8,transparent),radial-gradient(1px 1px at 70% 35%,#fff9,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 88% 75%,#fff8,transparent),radial-gradient(1px 1px at 55% 12%,#fff8,transparent),linear-gradient(135deg,#0b1430,#1d2f66 60%,#3a2160);color:#e8eeff;border:none}
+.sp-ruimte .btn.secondary{background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.sp-titel{display:flex;gap:14px;align-items:center}
+.sp-raket{font-size:44px;display:inline-block;animation:sp-zweef 3s ease-in-out infinite}
+@keyframes sp-zweef{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.sp-bord{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.sp-bord span{background:#ffffff14;border:1px solid #ffffff2a;border-radius:999px;padding:4px 12px;font-size:14px}
+.sp-kaart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+@media (max-width:760px){ .sp-kaart{grid-template-columns:repeat(2,1fr)} }
+.sp-node{font:inherit;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:10px 6px;border-radius:12px;border:2px solid #ffffff30;background:#ffffff10;color:#e8eeff;cursor:pointer;transition:transform .15s}
+.sp-node:not([disabled]):hover{transform:translateY(-2px)}
+.sp-node.open{border-color:#ffd166;box-shadow:0 0 14px #ffd16655}
+.sp-node.klaar{border-color:#6fd39b;background:#6fd39b1c}
+.sp-node.dicht{opacity:.45;cursor:not-allowed}
+.sp-node.aan{outline:3px solid #fff;outline-offset:2px}
+.sp-node.finale.open{border-color:#ff7b54;box-shadow:0 0 16px #ff7b5488}
+.sp-ic{font-size:26px}
+.sp-nm{font-weight:800;font-size:13px;line-height:1.2}
+.sp-sub{font-size:11px;color:#b8c6ea;line-height:1.2;font-family:ui-monospace,Consolas,monospace}
+.sp-st{font-size:12px;margin-top:3px}
+.sp-vraag{border-left:6px solid #5b6ee1;position:relative}
+.sp-skop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sp-ic2{font-size:34px}
+.sp-verhaal{color:var(--muted);font-size:15px;margin:6px 0 10px}
+.sp-dots{display:flex;gap:5px}
+.sp-dot{font:inherit;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;padding:0}
+.sp-dot.aan{border-color:#5b6ee1;color:#5b6ee1}
+.sp-dot.top{background:var(--ok);border-color:var(--ok);color:#fff}
+.sp-dot.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.sp-dot.weg{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.sp-dot[disabled]{cursor:default}
+.sp-okop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.sp-waard{font-size:13px;color:var(--muted)}
+.sp-q{font-size:17px;margin:4px 0 8px}
+.sp-code{background:var(--code-bg);border-radius:8px;padding:10px 14px;font:15px/1.5 ui-monospace,Consolas,monospace;overflow:auto;margin:6px 0 10px;white-space:pre}
+.sp-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:600px){ .sp-opts{grid-template-columns:1fr} }
+.sp-opt{font:inherit;text-align:left;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:pre-line}
+.sp-opts.mono .sp-opt{font-family:ui-monospace,Consolas,monospace}
+.sp-opt:not([disabled]):hover{border-color:#5b6ee1;background:var(--brand-soft)}
+.sp-opt.juist{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:700}
+.sp-opt.fout{border-color:var(--bad);background:var(--bad-soft);text-decoration:line-through;opacity:.7}
+.sp-opt.verborgen{opacity:.25;text-decoration:line-through}
+.sp-invul{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp-prompt{font-weight:700;color:var(--muted)}
+.sp-invul input{flex:1;min-width:200px;font:16px ui-monospace,Consolas,monospace;padding:9px 12px;border-radius:8px;border:2px solid var(--line);background:var(--code-bg);color:var(--ink)}
+.sp-invul input:focus{border-color:#5b6ee1;outline:none}
+.sp-koppel{display:grid;gap:6px}
+.sp-krij{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp-krij select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:170px}
+.sp-krij select.right{border-color:var(--ok);background:var(--ok-soft)}
+.sp-chip{font-family:ui-monospace,Consolas,monospace;background:var(--code-bg);border-radius:6px;padding:4px 10px;min-width:170px;display:inline-block}
+.sp-pool,.sp-prog{border:2px dashed var(--line);border-radius:10px;padding:8px;margin:8px 0;display:grid;gap:5px}
+.sp-prog{border-style:solid;border-color:#5b6ee1;background:var(--code-bg)}
+.sp-lbl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sp-regel,.sp-bregel{font:15px/1.4 ui-monospace,Consolas,monospace;text-align:left;white-space:pre;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;overflow:auto}
+.sp-regel:not([disabled]):hover,.sp-bregel:not([disabled]):hover{border-color:#5b6ee1;background:var(--brand-soft)}
+.sp-rn{display:inline-block;min-width:22px;color:var(--muted);user-select:none}
+.sp-leeg{color:var(--muted);font-size:14px;padding:4px}
+.sp-bug{display:grid;gap:3px;background:var(--code-bg);border-radius:8px;padding:8px}
+.sp-bregel{border-color:transparent;background:transparent}
+.sp-bregel.juist{border-color:var(--ok);background:var(--ok-soft)}
+.sp-bregel.fout{border-color:var(--bad);background:var(--bad-soft);opacity:.75}
+.sp-klaar{text-align:center;padding:10px 0}
+.sp-groot{font-size:40px;letter-spacing:4px}
+.sp-pop{position:absolute;right:24px;bottom:70px;font-weight:800;font-size:22px;color:var(--ok);pointer-events:none;animation:sp-pop 1.6s ease-out forwards}
+@keyframes sp-pop{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-30px) scale(1)}}
+.sp-start{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -4723,6 +4795,477 @@ function codeBlok({waarde,onCode,invoer,onInvoer,controleer,uitvoeren}){
   return wrap;
 }
 
+/* ================================================================
+   OPFRISSPEL: MISSIE HERSTART
+   Het ruimteschip lag 4 weken in slaapstand. De leerling herstart
+   6 systemen (elk 6 opdrachten) en schrijft dan de lanceercode.
+   Elke leerling krijgt eigen getallen en een eigen volgorde van de
+   antwoorden (seed = naam|klas), zodat afkijken niet helpt.
+   Punten: 1e poging 1, 2e 0,5, 3e 0,25, daarna wordt het antwoord
+   getoond (0). De scanner (hint) halveert. Finale = 4 punten.
+   Cijfer = 10 × behaalde punten / 40. Versturen = 1 Form-inzending.
+   ================================================================ */
+const SPEL={id:"herstart", titel:"Missie Herstart", formTitel:"Opfrisspel - Missie Herstart", icoon:"🚀",
+  sub:"Datatypes, variabelen, operatoren, if/else en elif",
+  finaleMax:4, pogingPunten:[1,0.5,0.25], maxFout:3};
+
+function spelHash(s){ let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } return h>>>0 }
+function spelRng(seed){ let a=seed>>>0;
+  const f=()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 };
+  f.int=(x,y)=>x+Math.floor(f()*(y-x+1));
+  f.pick=l=>l[Math.floor(f()*l.length)];
+  f.mix=l=>{ const b=[...l]; for(let i=b.length-1;i>0;i--){ const j=Math.floor(f()*(i+1)); [b[i],b[j]]=[b[j],b[i]] } return b };
+  return f }
+/* Python-weergave van een float (enkel voor eenvoudige getallen) */
+const pyF=x=>Number.isInteger(x)?x.toFixed(1):String(x);
+const pyB=b=>b?"True":"False";
+/* meerkeuze: de opties worden per leerling geschud */
+function spMc(r,o){ const opties=r.mix([o.juist,...o.fout]); return {...o,type:"mc",opties,juist:opties.indexOf(o.juist)} }
+
+const SPEL_STATIONS=[
+/* ---------- 1. Datatypes ---------- */
+{id:"dt", icoon:"🧬", naam:"Datatypes-lab", sub:"int, float, str en bool", verhaal:"De sensoren weten niet meer welk soort gegevens ze binnenkrijgen. Leer ze opnieuw het verschil tussen int, float, str en bool.",
+ gen:[
+ r=>{ const pool={int:["42","-7","0","2026",String(r.int(3,99))], float:["3.14","0.5","2.0","-1.5","100.0"], str:['"12"','"True"','"hallo"','"3.5"',"'0'",'"Python"'], bool:["True","False"]};
+   const keuzes=["int","float","str","bool"], items=keuzes.map((k,i)=>({links:r.pick(pool[k]),juist:i}));
+   const nog=(k,i)=>{ const l=pool[k].filter(x=>!items.some(it=>it.links===x)); items.push({links:r.pick(l),juist:i}) };
+   nog("str",2); nog("float",1);
+   return {type:"koppel", vraag:"Welk datatype heeft elke waarde?", items:r.mix(items), keuzes, codeLinks:true,
+     uitleg:"Tussen aanhalingstekens is het altijd een str, ook \"12\" of \"True\". Een getal met een punt is een float, ook 2.0. True en False zonder aanhalingstekens zijn een bool.",
+     tip:"Kijk eerst of er aanhalingstekens staan. Pas daarna kijk je naar het getal."} },
+ r=>{ const v=r.pick(["getal","leeftijd","aantal","punten"]), n=r.int(2,99);
+   return spMc(r,{vraag:`De gebruiker typt ${n}. Wat toont de laatste regel?`, code:`${v} = input("Geef een getal: ")\nprint(type(${v}))`,
+     juist:"<class 'str'>", fout:["<class 'int'>","<class 'float'>","<class 'bool'>"],
+     uitleg:"input() geeft altijd tekst (str) terug, ook als je een getal typt. Wil je ermee rekenen, zet het dan om met int() of float()."}) },
+ r=>{ const a=r.int(3,9)*2, b=r.int(2,4); const v=r.pick([
+     [`${a} / 2`,"float",`Delen met / geeft altijd een float, ook als de deling opgaat: ${a} / 2 = ${pyF(a/2)}.`],
+     [`${a+1} // ${b}`,"int","// is de gehele deling. Met twee int's krijg je een int."],
+     [`${a} * 1.5`,"float","Reken je met een float, dan is de uitkomst een float."],
+     [`str(${a})`,"str","str() maakt van het getal tekst."],
+     [`${a} > ${a+b}`,"bool","Een vergelijking geeft True of False: een bool."],
+     [`int("${a}") + ${b}`,"int",`int() zet de tekst "${a}" om naar een geheel getal. Daar ${b} bij optellen blijft een int.`],
+     [`"${a}" + "${b}"`,"str","Twee teksten aan elkaar plakken geeft weer tekst."]]);
+   return spMc(r,{vraag:"Welk datatype heeft de uitkomst van deze expressie?", code:v[0], juist:v[1], fout:["int","float","str","bool"].filter(x=>x!==v[1]), uitleg:v[2]}) },
+ r=>{ const a=r.int(2,9), b=r.int(2,9);
+   if(r()<0.5) return {type:"invul", vraag:"Wat toont Python?", code:`a = "${a}"\nb = "${b}"\nprint(a + b)`, antwoord:[`${a}${b}`],
+     uitleg:`a en b zijn tekst (str). Met + plak je tekst aan elkaar: "${a}" + "${b}" wordt ${a}${b}.`, tip:"Staan de getallen tussen aanhalingstekens? Dan zijn het geen getallen maar tekst."};
+   return {type:"invul", vraag:"Wat toont Python?", code:`a = "${a}"\nb = int(a) + ${b}\nprint(b)`, antwoord:[String(a+b)],
+     uitleg:`int(a) zet de tekst "${a}" om naar het getal ${a}. ${a} + ${b} = ${a+b}.`, tip:"Wat doet int() met de tekst in a?"} },
+ r=>{ const v=r.pick([
+     {code:`prijs = float(input("Wat kost één ticket? "))\naantal = input("Hoeveel tickets wil je? ")\ntotaal = prijs * aantal\nprint("Je betaalt", totaal, "euro.")`, fout:3,
+      uitleg:"aantal is tekst, want input() geeft een str. Rekenen met tekst lukt niet: regel 3 geeft een TypeError. Oplossing: aantal = int(input(\"Hoeveel tickets wil je? \"))."},
+     {code:`getal = int(input("Geef een getal: "))\nhelft = getal / 2\nprint("De helft is " + helft)`, fout:3,
+      uitleg:"helft is een float. Met + kun je tekst niet aan een getal plakken: regel 3 geeft een TypeError. Schrijf print(\"De helft is\", helft) of gebruik str(helft)."},
+     {code:`naam = input("Hoe heet je? ")\nleeftijd = input("Hoe oud ben je? ")\nvolgend_jaar = leeftijd + 1\nprint(naam, "wordt", volgend_jaar)`, fout:3,
+      uitleg:"leeftijd is tekst (str). Tekst + 1 kan niet: regel 3 geeft een TypeError. Oplossing: leeftijd = int(input(\"Hoe oud ben je? \"))."}]);
+   return {type:"bug", vraag:"Dit programma stopt met een foutmelding. Op welke regel verschijnt de fout? Klik op die regel.", code:v.code, fout:v.fout, uitleg:v.uitleg,
+     tip:"Zoek een regel waar Python moet rekenen of plakken met waarden van een verschillend datatype."} },
+ r=>{ const a=r.int(3,9), d=r.int(5,9), b=r.int(2,9); const v=r.pick([
+     [`print(int(${a}.${d}))`, String(a), `int() rondt niet af: het knipt alles na de komma weg. int(${a}.${d}) is ${a}.`],
+     [`print(float(${a}))`, a+".0", `float() maakt er een kommagetal van: ${a}.0.`],
+     [`print(int("${a}") * ${b})`, String(a*b), `int("${a}") wordt het getal ${a}. ${a} * ${b} = ${a*b}.`],
+     [`print(str(${a}) + str(${b}))`, `${a}${b}`, `str() maakt tekst. "${a}" + "${b}" wordt ${a}${b}.`],
+     [`print(${a} + ${b}.0)`, pyF(a+b), `Een int plus een float geeft een float: ${pyF(a+b)}.`]]);
+   return {type:"invul", vraag:"Wat toont Python?", code:v[0], antwoord:[v[1]], uitleg:v[2], tip:"Welk datatype maakt de functie? Een float heeft altijd een punt, ook als er .0 achter staat."} }
+ ]},
+/* ---------- 2. Variabelen ---------- */
+{id:"var", icoon:"📦", naam:"Geheugenbanken", sub:"Variabelen", verhaal:"Het geheugen van de boordcomputer is gewist. Volg wat er in elke variabele (doos) zit.",
+ gen:[
+ r=>{ const a=r.int(2,9), b=r.int(10,20), c=r.int(1,5);
+   return {type:"invul", vraag:"Wat toont Python? (Twee getallen met een spatie ertussen.)", code:`x = ${a}\ny = ${b}\nx = y\ny = x + ${c}\nprint(x, y)`, antwoord:[`${b} ${b+c}`],
+     uitleg:`Na x = y zit ${b} in x: de oude waarde ${a} is weg. Daarna wordt y = x + ${c} = ${b+c}. print(x, y) toont de twee waarden met een spatie ertussen.`,
+     tip:"Een variabele onthoudt alleen haar laatste waarde. Volg de code regel per regel."} },
+ r=>{ if(r()<0.5){ const a=r.int(3,12), b=r.int(2,9), m=r.int(2,3);
+     return {type:"invul", vraag:"Wat toont Python?", code:`score = ${a}\nscore = score + ${b}\nscore = score * ${m}\nprint(score)`, antwoord:[String((a+b)*m)],
+       uitleg:`Eerst wordt score ${a} + ${b} = ${a+b}. Daarna ${a+b} * ${m} = ${(a+b)*m}.`, tip:"score = score + … neemt de oude waarde, rekent en steekt de uitkomst terug in score."} }
+   const l=r.int(3,6), k=r.int(1,2);
+   return {type:"invul", vraag:"Wat toont Python?", code:`levens = ${l}\nlevens = levens - ${k}\nbonus = levens\nlevens = levens - 1\nprint("Levens:", levens, "Bonus:", bonus)`, antwoord:[`Levens: ${l-k-1} Bonus: ${l-k}`],
+     uitleg:`bonus krijgt een kopie van levens op dat moment (${l-k}). Als levens daarna nog verandert, blijft bonus ${l-k}.`, tip:"bonus = levens kopieert de waarde. Verandert bonus mee als levens later verandert?"} },
+ r=>spMc(r,{vraag:"Welke naam mag je gebruiken voor een variabele?", juist:r.pick(["aantal_levens","mijn_score","punten2","totaal_prijs"]),
+   fout:r.mix(["2de_speler","mijn score","totaal-prijs","if","3punten","aantal levens"]).slice(0,3), mono:true,
+   uitleg:"Een variabelenaam begint met een letter (of _), heeft geen spaties en geen streepjes (-), en is geen Python-woord zoals if of else. Cijfers mogen, maar niet vooraan."}),
+ r=>{ const kort=r()<0.5;
+   return {type:"volgorde", vraag:"Zet de regels in de juiste volgorde: het programma vraagt de lengte en de breedte van een rechthoek en toont de oppervlakte. Eén regel is fout en gebruik je niet.",
+     regels:[{t:'lengte = int(input("Geef de lengte: "))',rang:0},{t:'breedte = int(input("Geef de breedte: "))',rang:0},{t:"oppervlakte = lengte * breedte",rang:1},{t:'print("De oppervlakte is", oppervlakte)',rang:2}],
+     extra:[kort?"oppervlakte = lengte + breedte":'print("De oppervlakte is", "oppervlakte")'],
+     uitleg:"Een variabele moet eerst een waarde krijgen voor je ze gebruikt: eerst de invoer, dan rekenen, dan tonen. Lengte en breedte vragen mag in eender welke volgorde.",
+     tip:"Python leest van boven naar onder. Welke variabelen moeten al bestaan voor je de oppervlakte kunt berekenen?"} },
+ r=>{ const n=r.pick(["Lotte","Yassin","Noor","Milan","Ella"]);
+   return spMc(r,{vraag:"Wat toont Python?", code:`naam = "${n}"\nprint("naam")\nprint(naam)`, juist:`naam\n${n}`, fout:[`${n}\n${n}`,`naam\nnaam`,`${n}\nnaam`], mono:true,
+     uitleg:`print("naam") toont letterlijk de tekst naam. print(naam) zonder aanhalingstekens toont wat er in de variabele zit: ${n}.`}) },
+ r=>{ const p=r.int(8,15), b=r.int(2,5); const v=r.pick([
+     {code:`punten = ${p}\nbonus = ${b}\ntotaal = punten + Bonus\nprint("Totaal:", totaal)`, fout:3, uitleg:"Python maakt verschil tussen hoofdletters en kleine letters. Bonus bestaat niet, bonus wel: regel 3 geeft een NameError."},
+     {code:`print("Welkom in het spel!")\ntotaal = levens * 100\nlevens = ${r.int(3,5)}\nprint("Score:", totaal)`, fout:2, uitleg:"Op regel 2 bestaat levens nog niet: die variabele krijgt pas op regel 3 een waarde. Dat geeft een NameError. Een variabele moet eerst een waarde krijgen."},
+     {code:`prijs = ${p}\naantal = ${b}\ntotaal = prijs * aantal\nprint("Totaal:", totaal_prijs)`, fout:4, uitleg:"De variabele heet totaal, niet totaal_prijs. Regel 4 geeft een NameError."}]);
+   return {type:"bug", vraag:"Op welke regel geeft Python een foutmelding? Klik op die regel.", code:v.code, fout:v.fout, uitleg:v.uitleg, tip:"Kijk heel precies naar de namen van de variabelen: bestaat elke naam al op het moment dat ze gebruikt wordt?"} }
+ ]},
+/* ---------- 3. Rekenen ---------- */
+{id:"rek", icoon:"⚙️", naam:"Rekenreactor", sub:"+  -  *  /  //  %  **", verhaal:"De reactor rekent verkeerd. Bereken zelf wat Python uitkomt, tot op de komma.",
+ gen:[
+ r=>{ let a,b; do{ a=r.int(17,59); b=r.int(3,8) }while(a%b===0);
+   return {type:"invul", vraag:"Wat toont Python?", code:`print(${a} // ${b})`, antwoord:[String(Math.floor(a/b))],
+     uitleg:`// is de gehele deling: hoeveel keer past ${b} volledig in ${a}? ${Math.floor(a/b)} keer (${Math.floor(a/b)} * ${b} = ${Math.floor(a/b)*b}).`, tip:"// geeft alleen het gehele deel van de deling, zonder komma."} },
+ r=>{ let a,b; do{ a=r.int(17,59); b=r.int(3,8) }while(a%b===0);
+   return {type:"invul", vraag:"Wat toont Python?", code:`print(${a} % ${b})`, antwoord:[String(a%b)],
+     uitleg:`% geeft de rest van de deling. ${b} past ${Math.floor(a/b)} keer in ${a} (= ${Math.floor(a/b)*b}), er blijft ${a%b} over.`, tip:"% is geen procent in Python. Het is de rest na de gehele deling."} },
+ r=>{ const b=r.int(2,6), a=b*r.int(3,12);
+   return {type:"invul", vraag:"Wat toont Python? Let op!", code:`print(${a} / ${b})`, antwoord:[pyF(a/b)],
+     uitleg:`/ geeft altijd een float, ook als de deling opgaat. Daarom toont Python ${pyF(a/b)} en niet ${a/b}.`, tip:"Welk datatype geeft de gewone deling / altijd?"} },
+ r=>{ const a=r.int(2,9), b=r.int(2,6), c=r.int(2,5), n=r.int(2,4); const v=r.pick([
+     [`print(${a} + ${b} * ${c})`, a+b*c, `* gaat voor +: eerst ${b} * ${c} = ${b*c}, dan ${a} + ${b*c} = ${a+b*c}.`],
+     [`print((${a} + ${b}) * ${c})`, (a+b)*c, `Haakjes eerst: ${a} + ${b} = ${a+b}, dan * ${c} = ${(a+b)*c}.`],
+     [`print(${a} + 2 ** ${n})`, a+2**n, `** (macht) gaat voor +: 2 ** ${n} = ${2**n}, plus ${a} = ${a+2**n}.`],
+     [`print(${a*c+1} - ${a} * ${c})`, 1, `* gaat voor -: ${a} * ${c} = ${a*c}, dan ${a*c+1} - ${a*c} = 1.`]]);
+   return {type:"invul", vraag:"Wat toont Python?", code:v[0], antwoord:[String(v[1])], uitleg:v[2], tip:"Net als in de wiskunde: eerst haakjes, dan machten, dan * en /, en als laatste + en -."} },
+ r=>{ const alle=[["+","optellen"],["-","aftrekken"],["*","vermenigvuldigen"],["/","delen (uitkomst is een float)"],["//","gehele deling"],["%","rest van de deling"],["**","macht"]];
+   const keuze=r.mix([alle[0],alle[1],alle[2],alle[3]]).slice(0,2).concat([alle[4],alle[5],alle[6]]);
+   return {type:"koppel", vraag:"Wat doet elke operator?", items:r.mix(keuze.map(([op])=>({links:op,juist:alle.findIndex(x=>x[0]===op)}))), keuzes:alle.map(x=>x[1]), codeLinks:true,
+     uitleg:"// is de gehele deling, % de rest van de deling en ** de macht (2 ** 3 = 8). / geeft altijd een float.", tip:"% heeft niets met procent te maken."} },
+ r=>{ const n=r.int(22,61), k=r.int(3,7), s=r.int(2,9)*60+r.int(1,59); const v=r.pick([
+     {vraag:`Je hebt ${n} snoepjes en verdeelt ze eerlijk over ${k} vrienden. Welke code berekent hoeveel snoepjes er <b>overblijven</b>?`, juist:`${n} % ${k}`, fout:[`${n} // ${k}`,`${n} / ${k}`,`${n} - ${k}`], uitleg:"Wat overblijft na een eerlijke verdeling is de rest van de deling: %."},
+     {vraag:`Je verdeelt ${n} snoepjes eerlijk over ${k} vrienden. Welke code berekent hoeveel <b>hele</b> snoepjes elke vriend krijgt?`, juist:`${n} // ${k}`, fout:[`${n} % ${k}`,`${n} / ${k}`,`${n} * ${k}`], uitleg:"Hele snoepjes per persoon: de gehele deling //. Met / krijg je een kommagetal."},
+     {vraag:`Een filmpje duurt ${s} seconden. Welke code berekent hoeveel <b>volledige minuten</b> dat zijn?`, juist:`${s} // 60`, fout:[`${s} % 60`,`${s} / 60`,`${s} ** 60`], uitleg:"Volledige minuten: hoeveel keer past 60 in het aantal seconden? Dat is //. Met % krijg je de seconden die overblijven."}]);
+   return spMc(r,{...v, mono:true}) }
+ ]},
+/* ---------- 4. Vergelijken ---------- */
+{id:"vgl", icoon:"📡", naam:"Vergelijkingsradar", sub:"==  !=  <  >  <=  >=", verhaal:"De radar moet opnieuw leren vergelijken. Elke vergelijking geeft True of False.",
+ gen:[
+ r=>{ const a=r.int(3,20), b=r()<0.35?a:r.int(3,20), op=r.pick([">","<",">=","<=","==","!="]);
+   const w={">":a>b,"<":a<b,">=":a>=b,"<=":a<=b,"==":a===b,"!=":a!==b}[op];
+   return {type:"invul", vraag:"Wat toont Python?", code:`a = ${a}\nb = ${b}\nprint(a ${op} b)`, antwoord:[pyB(w)], hoofdletter:true,
+     uitleg:`${a} ${op} ${b} is ${w?"waar":"niet waar"}, dus Python toont ${pyB(w)}. Let op: True en False schrijf je met een hoofdletter.`, tip:"Vul de waarden in en lees de vergelijking hardop: is dat waar of niet?"} },
+ r=>{ const v=r.pick([["is niet gelijk aan","!=",["==","=!","<>"]],["is groter dan of gelijk aan",">=",["=>",">","=>="]],["is gelijk aan (vergelijken, niet toekennen)","==",["=","===","!="]],["is kleiner dan of gelijk aan","<=",["=<","<","<<"]]]);
+   return spMc(r,{vraag:`Welke operator betekent: <b>${v[0]}</b>?`, juist:v[1], fout:v[2], mono:true, uitleg:`${v[0]} schrijf je in Python als ${v[1]}. Bij <= en >= komt het isgelijkteken altijd als laatste.`}) },
+ r=>{ const a=r.int(4,15), b=r.int(2,9), n=r.int(2,9), w=r.pick(["ja","nee","python","stop"]), W=w[0].toUpperCase()+w.slice(1);
+   const pool=[[`${a} >= ${a}`,true],[`${a} != ${a}`,false],[`"${w}" == "${W}"`,false],[`${2*b} / 2 == ${b}`,true],[`"${n}" == ${n}`,false],[`${a+3} > ${a}`,true],[`${a} < ${a-1}`,false]];
+   const items=r.mix(pool).slice(0,5).map(([e,v])=>({links:e,juist:v?0:1}));
+   return {type:"koppel", vraag:"Is de vergelijking True of False?", items, keuzes:["True","False"], codeLinks:true,
+     uitleg:"Hoofdletters tellen bij tekst (\"ja\" is niet \"Ja\"). Tekst is nooit gelijk aan een getal (\"5\" == 5 is False). En 10 / 2 == 5 is True: 5.0 en 5 zijn even groot.", tip:"Let op aanhalingstekens en hoofdletters."} },
+ r=>{ const n=r.int(12,21);
+   return spMc(r,{vraag:`leeftijd is een int. Met welke code <b>vergelijk</b> je of leeftijd gelijk is aan ${n}?`, juist:`leeftijd == ${n}`, fout:[`leeftijd = ${n}`,`"leeftijd" == ${n}`,`leeftijd == "${n}"`], mono:true,
+     uitleg:`Met één = geef je een variabele een waarde. Vergelijken doe je met ==. "leeftijd" is tekst en geen variabele, en "${n}" is tekst en geen getal.`}) },
+ r=>{ const n=r.int(2,9); const v=r.pick([
+     [`getal = input("Geef een getal: ")\nprint(getal == ${n})`,"False",`input() geeft tekst: getal is "${n}". Tekst is nooit gelijk aan het getal ${n}, dus False.`],
+     [`getal = int(input("Geef een getal: "))\nprint(getal == ${n})`,"True",`int() zet de invoer om naar het getal ${n}. ${n} == ${n} is True.`],
+     [`getal = input("Geef een getal: ")\nprint(getal == "${n}")`,"True",`getal is de tekst "${n}" en je vergelijkt met de tekst "${n}": True.`]]);
+   return {type:"invul", vraag:`De gebruiker typt ${n}. Wat toont Python?`, code:v[0], antwoord:[v[1]], hoofdletter:true, uitleg:v[2], tip:"Welk datatype heeft getal? Kan tekst gelijk zijn aan een getal?"} },
+ r=>{ const h=r.int(12,14)*10, a=r.int(10,14), p=r.int(10,12), s=r.pick([30,50,70,90]); const v=r.pick([
+     [`Je mag de achtbaan in <b>vanaf</b> ${h} cm.`,`lengte >= ${h}`,[`lengte > ${h}`,`lengte <= ${h}`,`lengte => ${h}`],`Vanaf ${h} cm: ${h} zelf hoort erbij, dus >=.`],
+     [`Kinderen <b>jonger dan</b> ${a} jaar krijgen korting.`,`leeftijd < ${a}`,[`leeftijd <= ${a}`,`leeftijd > ${a}`,`leeftijd =< ${a}`],`Jonger dan ${a}: ${a} zelf hoort er niet bij, dus <.`],
+     [`Je bent geslaagd met <b>minstens</b> ${p} punten.`,`punten >= ${p}`,[`punten > ${p}`,`punten <= ${p}`,`punten => ${p}`],`Minstens ${p}: ${p} zelf is ook geslaagd, dus >=.`],
+     [`Je rijdt te snel bij <b>meer dan</b> ${s} km/u.`,`snelheid > ${s}`,[`snelheid >= ${s}`,`snelheid < ${s}`,`snelheid => ${s}`],`Meer dan ${s}: precies ${s} is nog niet te snel, dus >.`]]);
+   return spMc(r,{vraag:v[0]+" Welke voorwaarde klopt?", juist:v[1], fout:v[2], mono:true, uitleg:v[3]+" (=> en =< bestaan niet in Python.)"}) }
+ ]},
+/* ---------- 5. if / else ---------- */
+{id:"if", icoon:"🔀", naam:"Keuzecomputer", sub:"if … else", verhaal:"De boordcomputer moet weer keuzes maken. Voorspel welke weg Python kiest.",
+ gen:[
+ r=>{ const g=r.int(15,25), t=r()<0.3?g:r.int(8,30);
+   return {type:"invul", vraag:"Wat toont Python?", code:`temperatuur = ${t}\nif temperatuur > ${g}:\n    print("Korte broek")\nelse:\n    print("Lange broek")`, antwoord:[t>g?"Korte broek":"Lange broek"],
+     uitleg:`${t} > ${g} is ${pyB(t>g)}, dus Python voert ${t>g?"het blok onder if":"het blok onder else"} uit.`, tip:"Reken eerst de voorwaarde uit: True of False?"} },
+ r=>{ const l=r.int(6,16), p=r.int(8,14), k=r.int(2,5);
+   return {type:"invul", vraag:"Wat toont Python?", code:`leeftijd = ${l}\nprijs = ${p}\nif leeftijd < 12:\n    prijs = prijs - ${k}\nprint("Je betaalt", prijs, "euro.")`, antwoord:[`Je betaalt ${l<12?p-k:p} euro.`],
+     uitleg:`${l} < 12 is ${pyB(l<12)}. ${l<12?`Dus wordt prijs ${p} - ${k} = ${p-k}.`:"Dus wordt de ingesprongen regel overgeslagen en blijft prijs "+p+"."} De print staat niet ingesprongen en wordt altijd uitgevoerd.`,
+     tip:"Typ de hele zin die Python toont. Wordt de ingesprongen regel uitgevoerd?"} },
+ r=>{ const v=r.pick([
+     {code:`wachtwoord = input("Wachtwoord? ")\nif wachtwoord = "geheim":\n    print("Welkom!")\nelse:\n    print("Toegang geweigerd.")`, fout:2, uitleg:"In een voorwaarde vergelijk je met ==. Eén = geeft een SyntaxError op regel 2."},
+     {code:`punten = int(input("Punten? "))\nif punten >= 10\n    print("Geslaagd!")\nelse:\n    print("Niet geslaagd.")`, fout:2, uitleg:"Na de voorwaarde van if komt altijd een dubbele punt. Regel 2 geeft een SyntaxError."},
+     {code:`getal = int(input("Getal? "))\nif getal > 0:\nprint("Positief")\nelse:\n    print("Niet positief")`, fout:3, uitleg:"De regel onder if moet inspringen (4 spaties). Regel 3 geeft een IndentationError."},
+     {code:`antwoord = input("Doe je mee? ")\nif antwoord == "ja":\n    print("Super!")\nelse\n    print("Jammer.")`, fout:4, uitleg:"Ook na else komt een dubbele punt: else: Regel 4 geeft een SyntaxError."}]);
+   return {type:"bug", vraag:"Python start dit programma niet. Op welke regel zit de fout? Klik op die regel.", code:v.code, fout:v.fout, uitleg:v.uitleg, tip:"Controleer bij if en else drie dingen: == om te vergelijken, de dubbele punt en het inspringen."} },
+ r=>({type:"volgorde", vraag:"Zet de regels in de juiste volgorde: het programma toont <i>Even</i> of <i>Oneven</i>. Twee regels zijn fout en gebruik je niet. Het inspringen staat al goed.",
+     regels:[{t:'getal = int(input("Geef een getal: "))',rang:0},{t:"if getal % 2 == 0:",rang:1},{t:'    print("Even")',rang:2},{t:"else:",rang:3},{t:'    print("Oneven")',rang:4}],
+     extra:["if getal % 2 = 0:","else getal % 2 == 1:"],
+     uitleg:"Een getal is even als de rest bij delen door 2 gelijk is aan 0: getal % 2 == 0. Na else komt nooit een voorwaarde.",
+     tip:"Vergelijken doe je met ==, en else heeft geen voorwaarde."}),
+ r=>{ const p=r.pick([r.int(4,9),r.int(10,18)]);
+   return spMc(r,{vraag:"Wat toont Python?", code:`punten = ${p}\nif punten >= 10:\n    print("Geslaagd!")\nprint("Einde van het rapport.")`,
+     juist:p>=10?"Geslaagd!\nEinde van het rapport.":"Einde van het rapport.", fout:p>=10?["Einde van het rapport.","Geslaagd!","(niets)"]:["Geslaagd!\nEinde van het rapport.","Geslaagd!","(niets)"], mono:true,
+     uitleg:`${p} >= 10 is ${pyB(p>=10)}. Alleen de ingesprongen regel hangt af van de if. De laatste print springt niet in en wordt altijd uitgevoerd.`}) },
+ r=>{ const t=r.pick(["Ja","ja","JA","nee"]);
+   return {type:"invul", vraag:`De gebruiker typt <b>${t}</b>. Wat toont Python?`, code:`antwoord = input("Doe je mee? ")\nif antwoord == "ja":\n    print("Super!")\nelse:\n    print("Jammer.")`, antwoord:[t==="ja"?"Super!":"Jammer."],
+     uitleg:t==="ja"?"De invoer is precies \"ja\", dus de voorwaarde is True.":`"${t}" is niet hetzelfde als "ja": hoofdletters tellen. De voorwaarde is False, dus Python kiest else.`, tip:"Is de invoer letter voor letter gelijk aan \"ja\"?"} }
+ ]},
+/* ---------- 6. if / elif / else ---------- */
+{id:"elif", icoon:"🧭", naam:"Navigatiesysteem", sub:"if … elif … else", verhaal:"De navigatie kiest uit meer dan twee routes. Python neemt altijd de eerste voorwaarde die True is.",
+ gen:[
+ r=>{ const p=r.pick([16,12,10,r.int(0,20),r.int(0,20)]), u=p>=16?"Uitstekend":p>=12?"Goed":p>=10?"Voldoende":"Onvoldoende";
+   return {type:"invul", vraag:"Wat toont Python?", code:`punten = ${p}\nif punten >= 16:\n    print("Uitstekend")\nelif punten >= 12:\n    print("Goed")\nelif punten >= 10:\n    print("Voldoende")\nelse:\n    print("Onvoldoende")`, antwoord:[u],
+     uitleg:`Python test de voorwaarden van boven naar onder en neemt de eerste die True is. Bij ${p} is dat: ${u}.`, tip:"Begin bovenaan. Zodra een voorwaarde True is, slaat Python de rest over."} },
+ r=>{ const s=r.int(75,120);
+   return spMc(r,{vraag:"Wat toont Python?", code:`snelheid = ${s}\nif snelheid > 50:\n    print("Boete")\nelif snelheid > 70:\n    print("Grote boete")\nelse:\n    print("Geen boete")`,
+     juist:"Boete", fout:["Grote boete","Boete\nGrote boete","Geen boete"], mono:true,
+     uitleg:`${s} > 50 is al True, dus Python toont Boete en slaat de rest over. De volgorde is hier fout gekozen: de strengste voorwaarde (> 70) moet eerst.`}) },
+ r=>{ const a=r.pick([24,25,26]), b=r.pick([14,15,16]), c=r.pick([4,5,6]);
+   const waarden=r.mix([a,b,c,c-r.int(1,4),r.int(b+1,a-1)]);
+   const uit=t=>t>=a?0:t>=b?1:t>=c?2:3;
+   return {type:"koppel", vraag:"Wat toont dit programma voor elke temperatuur?", code:`temp = int(input("Temperatuur? "))\nif temp >= ${a}:\n    print("Zwemmen")\nelif temp >= ${b}:\n    print("Fietsen")\nelif temp >= ${c}:\n    print("Wandelen")\nelse:\n    print("Binnen blijven")`,
+     items:waarden.map(t=>({links:"temp = "+t,juist:uit(t)})), keuzes:["Zwemmen","Fietsen","Wandelen","Binnen blijven"], codeLinks:true,
+     uitleg:`>= betekent: groter dan of gelijk aan. ${a} is dus al Zwemmen, ${b} al Fietsen en ${c} al Wandelen.`, tip:"Let op de grenzen: een waarde die precies gelijk is aan de grens, hoort bij >=."} },
+ r=>({type:"volgorde", vraag:"Zet de regels in de juiste volgorde: het programma toont het juiste ticket. Eén regel is fout en gebruik je niet. Het inspringen staat al goed.",
+     regels:[{t:'leeftijd = int(input("Hoe oud ben je? "))',rang:0},{t:"if leeftijd < 12:",rang:1},{t:'    print("Kinderticket")',rang:2},{t:"elif leeftijd < 65:",rang:3},{t:'    print("Gewoon ticket")',rang:4},{t:"else:",rang:5},{t:'    print("Seniorenticket")',rang:6}],
+     extra:["else leeftijd >= 65:"],
+     uitleg:"Eerst if, dan elif, en else altijd als laatste en zonder voorwaarde. Na elke voorwaarde komt de ingesprongen regel die erbij hoort.",
+     tip:"Een keuze begint altijd met if. else komt als laatste."}),
+ r=>{ const v=r.pick([
+     {code:`punten = int(input("Punten? "))\nif punten >= 14:\n    print("Goed")\nelse if punten >= 10:\n    print("Voldoende")\nelse:\n    print("Onvoldoende")`, fout:4, uitleg:"In Python schrijf je elif, niet else if. Regel 4 geeft een SyntaxError."},
+     {code:`punten = int(input("Punten? "))\nif punten >= 14:\n    print("Goed")\nelif punten >= 10:\n    print("Voldoende")\nelse punten < 10:\n    print("Onvoldoende")`, fout:6, uitleg:"else krijgt nooit een voorwaarde: het is 'in alle andere gevallen'. Regel 6 geeft een SyntaxError. Schrijf gewoon else:"},
+     {code:`punten = int(input("Punten? "))\nif punten >= 14:\n    print("Goed")\nelif:\n    print("Voldoende")\nelse:\n    print("Onvoldoende")`, fout:4, uitleg:"elif heeft altijd een voorwaarde nodig, bv. elif punten >= 10: Regel 4 geeft een SyntaxError."}]);
+   return {type:"bug", vraag:"Python start dit programma niet. Op welke regel zit de fout? Klik op die regel.", code:v.code, fout:v.fout, uitleg:v.uitleg, tip:"Welke regels hebben een voorwaarde nodig, en welke juist niet?"} },
+ r=>{ const x=r.pick([r.int(11,19),r.int(6,10),r.int(1,5)]), u=(x>10?"A\n":"")+(x>5?"B":"C");
+   return spMc(r,{vraag:"Let op: dit programma heeft twee <b>aparte</b> if's en geen elif. Wat toont Python?", code:`x = ${x}\nif x > 10:\n    print("A")\nif x > 5:\n    print("B")\nelse:\n    print("C")`,
+     juist:u, fout:["A\nB","A","B","C","A\nC"].filter(o=>o!==u).slice(0,3), mono:true,
+     uitleg:`Twee aparte if's worden allebei getest. ${x} > 10 is ${pyB(x>10)}${x>10?" (A)":""}. Daarna test Python de tweede if: ${x} > 5 is ${pyB(x>5)}, dus ${x>5?"B":"C"}. Met elif zou Python na de eerste True stoppen.`}) }
+ ]}
+];
+
+/* Finale: eigen programma schrijven, met grenzen per leerling */
+function spelFinale(r){
+  const f1=r.pick([70,75,80,85,90]), f2=r.pick([25,30,35,40]);
+  const tst=v=>v>=f1?{invoer:[String(v)],woorden:[["klaar voor lancering"]],nietWoorden:["bijtanken","geannuleerd"],tip:`Bij ${f1} procent of meer: alleen Klaar voor lancering!`}
+    :v>=f2?{invoer:[String(v)],woorden:[["bijtanken"]],getallen:[100-v],nietWoorden:["klaar voor","geannuleerd"],tip:`Tussen ${f2} en ${f1}: bijtanken, en hoeveel procent er nog bij moet (100 min de brandstof).`}
+    :{invoer:[String(v)],woorden:[["geannuleerd"]],nietWoorden:["klaar voor","bijtanken"],tip:`Onder ${f2} procent wordt de lancering geannuleerd.`};
+  return {f1,f2, titel:"Lanceercode",
+    html:`<p>Laatste stap! Schrijf het programma van de lanceercomputer.</p>
+      <ol style="margin:6px 0 0 0;padding-left:22px">
+      <li>Vraag met <code>input()</code> hoeveel procent <b>brandstof</b> er in de tank zit (een geheel getal).</li>
+      <li>Bij <b>${f1} procent of meer</b> toont het programma <i>Klaar voor lancering!</i></li>
+      <li>Bij <b>${f2} procent of meer</b> (maar minder dan ${f1}) toont het <i>Bijtanken aangeraden.</i> en op een volgende regel hoeveel procent er nog bij moet om vol (100) te zijn, bv. <i>Tank nog 45 procent bij.</i></li>
+      <li>Bij <b>minder dan ${f2} procent</b> toont het <i>Lancering geannuleerd.</i></li></ol>
+      <p style="margin-bottom:0">Gebruik <code>if</code>, <code>elif</code> en <code>else</code>. Test je programma met ▶ Uitvoeren en een paar verschillende getallen in het vak <b>Invoer</b>.</p>`,
+    starter:"", invoer:String(f1), invoerNamen:["brandstof"],
+    tests:[tst(100),tst(f1),tst(f1-1),tst(f2),tst(f2-1),tst(0)],
+    moet:[[/\bif\b/,"Gebruik een if om te kiezen."],[/\belif\b/,"Gebruik elif voor de tweede mogelijkheid."],[/\belse\s*:/,"Gebruik else voor alle andere gevallen."],[/\bint\s*\(/,"input() geeft tekst. Zet de brandstof om naar een getal met int()."]],
+    fouten:[[/not supported between instances of 'str' and 'int'/,"Je vergelijkt tekst met een getal. Zet de invoer om met int(input(...))."]],
+    tip:`Begin met brandstof = int(input("Hoeveel procent brandstof? ")). Test daarna eerst de grootste grens: if brandstof >= ${f1}: … elif brandstof >= ${f2}: … else: … Het aantal procent dat nog bij moet, is 100 - brandstof.`,
+    oplossing:`brandstof = int(input("Hoeveel procent brandstof? "))\n\nif brandstof >= ${f1}:\n    print("Klaar voor lancering!")\nelif brandstof >= ${f2}:\n    print("Bijtanken aangeraden.")\n    print("Tank nog", 100 - brandstof, "procent bij.")\nelse:\n    print("Lancering geannuleerd.")` };
+}
+
+/* ---------- toestand ---------- */
+const SP=()=>{ const s=OS(); if(!s.spel) s.spel={}; const g=s.spel;
+  if(!g.seed) g.seed=(S.naam||"").trim().toLowerCase().replace(/\s+/g," ")+"|"+S.klas+"|"+SPEL.id+(OEFEN()?"|oefen"+(S.spelOefenNr||0):"");
+  if(!g.st) g.st={}; if(!g.fin) g.fin={}; if(g.combo==null) g.combo=0; if(g.besteCombo==null) g.besteCombo=0; return g };
+const SPEL_CACHE={};
+function spelInst(g){ if(SPEL_CACHE[g.seed]) return SPEL_CACHE[g.seed];
+  const I={stations:SPEL_STATIONS.map(st=>st.gen.map((gen,i)=>gen(spelRng(spelHash(g.seed+"|"+st.id+"|"+i))))), finale:spelFinale(spelRng(spelHash(g.seed+"|finale")))};
+  return SPEL_CACHE[g.seed]=I }
+const spKey=(si,i)=>SPEL_STATIONS[si].id+"."+i;
+const spSt=(g,si,i)=>g.st[spKey(si,i)]||(g.st[spKey(si,i)]={fout:0});
+const spKlaar=x=>!!(x&&(x.ok||x.weg));
+function spPunt(x){ if(!x||!x.ok) return 0; const p=SPEL.pogingPunten[x.fout]||0; return x.hint?p/2:p }
+function spStationKlaar(g,si){ return SPEL_STATIONS[si].gen.every((_,i)=>spKlaar(g.st[spKey(si,i)])) }
+function spStationOpen(g,si){ return si===0||spStationKlaar(g,si-1) }
+function spFinaleOpen(g){ return SPEL_STATIONS.every((_,si)=>spStationKlaar(g,si)) }
+function spFinalePunt(g){ const f=g.fin; if(!f.ok) return 0; const C=CIJFER;
+  const v=SPEL.finaleMax-Math.min(2,Math.max(0,(f.controles||0)-C.gratisControles)*C.perExtraControle)-(f.tip?1:0)-(f.opl?2:0)-(f.afspraken||0)*C.perAfspraak;
+  return Math.max(1,Math.round(v*100)/100) }
+function spelCijfer(g){ let pt=0, n=0, fouten=0, hints=0; const per=SPEL_STATIONS.map((st,si)=>{ let p=0; st.gen.forEach((_,i)=>{ const x=g.st[spKey(si,i)]; p+=spPunt(x); fouten+=(x&&x.fout)||0; hints+=(x&&x.hint)?1:0 }); pt+=p; n+=st.gen.length; return p });
+  const fp=spFinalePunt(g), max=n+SPEL.finaleMax, totaal=pt+fp;
+  const klaar=spFinaleOpen(g)&&!!g.fin.ok;
+  return {per, fp, totaal, max, fouten, hints, klaar, cijfer:Math.round(totaal/max*10*100)/100} }
+function spelScore(g){ let s=0; Object.values(g.st).forEach(x=>{ s+=Math.round(spPunt(x)*100)+(x.bonus||0) }); return s+Math.round(spFinalePunt(g)/SPEL.finaleMax*500) }
+function spelRang(c){ return c>=9?["🏅","Commandant"]:c>=7.5?["🎖️","Kapitein"]:c>=6?["🧑‍🚀","Piloot"]:c>=4.5?["🛰️","Co-piloot"]:["🎒","Cadet"] }
+function spSterren(g,si){ const n=SPEL_STATIONS[si].gen.length; let p=0; for(let i=0;i<n;i++) p+=spPunt(g.st[spKey(si,i)]); const f=p/n; return f>=0.9?3:f>=0.6?2:1 }
+
+/* ---------- antwoord van een invulvraag nakijken ---------- */
+function spNorm(s){ return String(s).replace(/ /g," ").trim().replace(/[ \t]+/g," ") }
+function spInvulCheck(v,antw){ const a=spNorm(antw), goed=v.antwoord.map(spNorm);
+  if(goed.includes(a)) return {ok:true};
+  if(!a) return {leeg:true,msg:"Typ eerst een antwoord."};
+  const zonderQ=a.replace(/^["']|["']$/g,"");
+  if(zonderQ!==a&&goed.includes(zonderQ)) return {bijna:true,msg:"Bijna! print() toont tekst zonder aanhalingstekens. Pas je antwoord aan (dit kost geen poging)."};
+  if(goed.includes(a.replace(/,/g,"."))&&/\d,\d/.test(a)) return {bijna:true,msg:"Bijna! Python gebruikt een punt als decimaalteken, geen komma. Pas je antwoord aan (dit kost geen poging)."};
+  if(goed.some(x=>x.toLowerCase()===a.toLowerCase())) return {bijna:true,msg:"Bijna! Let op hoofdletters en kleine letters: Python toont het precies zo. Pas je antwoord aan (dit kost geen poging)."};
+  if(goed.some(x=>x.replace(/ /g,"")===a.replace(/ /g,""))) return {bijna:true,msg:"Bijna! Let op de spaties: print() met komma's zet telkens één spatie tussen de stukken. Pas je antwoord aan (dit kost geen poging)."};
+  return {ok:false} }
+function spGeenPlak(el){ const g=e=>{e.preventDefault();plakMelding()}; el.addEventListener("paste",g); el.addEventListener("drop",g) }
+function spCodeHtml(code){ return `<pre class="sp-code">${esc(code)}</pre>` }
+
+/* ---------- scherm ---------- */
+function renderSpel(m){
+  const g=SP(), I=spelInst(g); save();
+  const kop=$(`<div class="card sp-ruimte"><div class="actions" style="margin:0 0 8px"><button class="btn secondary" id="terug">${OEFEN()?"← Oefenruimte":"← Terug"}</button></div>
+    <div class="sp-titel"><span class="sp-raket">${SPEL.icoon}</span><div><div class="kicker" style="color:#9fb6e0">Opfrisspel</div><h2 style="color:#fff;margin:0">${SPEL.titel}</h2></div></div>
+    <div class="sp-bord"></div><div class="sp-kaart"></div></div>`);
+  m.appendChild(kop);
+  kop.querySelector("#terug").onclick=()=>{ S.deel=OEFEN()?"oefenruimte":"spel"; go("start") };
+  const bord=kop.querySelector(".sp-bord");
+  const tekenBord=()=>{ const c=spelCijfer(g), [ri,rn]=spelRang(c.cijfer);
+    bord.innerHTML=`<span title="Spelpunten">⭐ <b>${spelScore(g)}</b></span><span title="Juist bij de eerste poging na elkaar">🔥 combo <b>${g.combo}</b></span><span title="Beste combo">🏆 beste <b>${g.besteCombo}</b></span>${OEFEN()?"":`<span title="Je rang hangt af van je punten">${ri} <b>${rn}</b></span>`}` };
+  tekenBord();
+  const kaart=kop.querySelector(".sp-kaart");
+  SPEL_STATIONS.forEach((st,si)=>{ const open=spStationOpen(g,si), klaar=spStationKlaar(g,si), n=st.gen.filter((_,i)=>spKlaar(g.st[spKey(si,i)])).length;
+    const b=$(`<button type="button" class="sp-node ${klaar?"klaar":open?"open":"dicht"} ${g.cur===si?"aan":""}" ${open?"":"disabled"}><span class="sp-ic">${open?st.icoon:"🔒"}</span><span class="sp-nm">${esc(st.naam)}</span><span class="sp-sub">${esc(st.sub)}</span><span class="sp-st">${klaar?"⭐".repeat(spSterren(g,si))+"☆".repeat(3-spSterren(g,si)):open?n+"/"+st.gen.length:"vergrendeld"}</span></button>`);
+    if(open) b.onclick=()=>{ g.cur=si; save(); render() }; kaart.appendChild(b) });
+  const fo=spFinaleOpen(g);
+  const fb=$(`<button type="button" class="sp-node finale ${g.fin.ok?"klaar":fo?"open":"dicht"} ${g.cur==="fin"?"aan":""}" ${fo?"":"disabled"}><span class="sp-ic">${fo?"🏁":"🔒"}</span><span class="sp-nm">Finale</span><span class="sp-sub">Schrijf de lanceercode</span><span class="sp-st">${g.fin.ok?"🚀 gelanceerd":fo?"klaar om te starten":"na de 6 systemen"}</span></button>`);
+  if(fo) fb.onclick=()=>{ g.cur="fin"; save(); render() }; kaart.appendChild(fb);
+
+  if(g.cur==null){ /* welkom */
+    m.appendChild($(`<div class="card"><div class="kicker">Briefing</div><h3>🛸 Het schip lag 4 weken in slaapstand</h3>
+      <p>Tijdens de examens en de kerstvakantie lag het ruimteschip <b>Python-1</b> stil. Het geheugen van de boordcomputer is gewist. Om te kunnen vertrekken, herstart je <b>6 systemen</b>, elk met 6 opdrachten. Daarna schrijf je zelf de <b>lanceercode</b>.</p>
+      <ul style="margin:6px 0;padding-left:20px"><li>Elke opdracht is anders: kiezen, typen wat Python toont, koppelen, regels in volgorde zetten of de fout zoeken.</li>
+      <li>Je krijgt <b>3 kansen</b> per opdracht. Juist bij de eerste poging is het meest waard en houdt je <b>🔥 combo</b> in leven.</li>
+      <li>De <b>🔦 scanner</b> helpt je op weg, maar halveert de punten van die opdracht.</li>
+      <li>Iedereen krijgt <b>eigen getallen</b> en een andere volgorde van de antwoorden. Afkijken helpt dus niet.</li></ul>
+      ${OEFEN()?`<div class="box">🏋️ Dit is een oefenronde met nieuwe getallen. Er wordt niets verstuurd.</div>`:`<div class="box">📊 Je cijfer: elke opdracht is 1 punt waard (1e poging 1, 2e 0,5, 3e 0,25), de finale 4 punten. Op het einde verstuur je je resultaat naar je leerkracht.</div>`}
+      <div class="actions"><button class="btn" id="spstart">🚀 ${Object.keys(g.st).length?"Verder spelen":"Start de missie"}</button></div></div>`));
+    m.querySelector("#spstart").onclick=()=>{ let si=SPEL_STATIONS.findIndex((_,k)=>!spStationKlaar(g,k)); g.cur=si<0?"fin":si; save(); render() };
+  } else if(g.cur==="fin") renderSpelFinale(m,g,I,tekenBord);
+  else renderSpelStation(m,g,I,g.cur,tekenBord);
+  renderSpelAfronden(m,g);
+}
+
+function renderSpelStation(m,g,I,si,tekenBord){
+  const st=SPEL_STATIONS[si], lijst=I.stations[si];
+  let i=lijst.findIndex((_,k)=>!spKlaar(g.st[spKey(si,k)]));
+  if(g.kijk&&g.kijk.si===si&&spKlaar(g.st[spKey(si,g.kijk.i)])) i=g.kijk.i;
+  const kaart=$(`<div class="card sp-vraag"><div class="sp-skop"><span class="sp-ic2">${st.icoon}</span><div style="flex:1"><div class="kicker">Systeem ${si+1} van 6</div><h3 style="margin:0">${esc(st.naam)}</h3></div><div class="sp-dots"></div></div><p class="sp-verhaal">${st.verhaal}</p><div class="sp-body"></div></div>`);
+  m.appendChild(kaart);
+  const dots=kaart.querySelector(".sp-dots");
+  lijst.forEach((_,k)=>{ const x=g.st[spKey(si,k)]; const d=$(`<button type="button" class="sp-dot ${!spKlaar(x)?"":x.ok&&!x.fout&&!x.hint?"top":x.ok?"ok":"weg"} ${k===i?"aan":""}" title="Opdracht ${k+1}">${k+1}</button>`);
+    if(spKlaar(x)) d.onclick=()=>{ g.kijk={si,i:k}; save(); render() }; else d.disabled=k!==i; dots.appendChild(d) });
+  const body=kaart.querySelector(".sp-body");
+  if(i<0){ /* systeem klaar */
+    const s=spSterren(g,si), p=lijst.reduce((x,_,k)=>x+spPunt(g.st[spKey(si,k)]),0);
+    body.appendChild($(`<div class="sp-klaar"><div class="sp-groot">${"⭐".repeat(s)}${"☆".repeat(3-s)}</div><b>${esc(st.naam)} is weer online!</b><div>${fmt(p)} van ${lijst.length} punten in dit systeem.</div></div>`));
+    const volg=si+1<SPEL_STATIONS.length?si+1:"fin";
+    const act=$(`<div class="actions" style="justify-content:center"><button class="btn">${volg==="fin"?"🏁 Naar de finale":"➜ Naar "+esc(SPEL_STATIONS[volg].naam)}</button></div>`);
+    act.querySelector("button").onclick=()=>{ g.cur=volg; g.kijk=null; save(); render(); window.scrollTo(0,0) }; body.appendChild(act); return }
+  spTekenOpdracht(body,g,si,i,lijst[i],tekenBord);
+}
+
+function spTekenOpdracht(body,g,si,i,v,tekenBord){
+  const x=spSt(g,si,i), lijst=SPEL_STATIONS[si].gen;
+  body.innerHTML="";
+  const kop=$(`<div class="sp-okop"><span class="kicker">Opdracht ${i+1}</span><span class="sp-waard">${spKlaar(x)?"":`waard: <b>${fmt((SPEL.pogingPunten[x.fout]||0)/(x.hint?2:1))}</b> punt · kans ${x.fout+1} van ${SPEL.maxFout}`}</span></div>`);
+  body.appendChild(kop);
+  body.appendChild($(`<div class="sp-q">${v.vraag}</div>`));
+  const zone=$(`<div class="sp-zone"></div>`); body.appendChild(zone);
+  const fb=$(`<div class="fb"></div>`); body.appendChild(fb);
+  const hulp=$(`<div class="actions"></div>`); body.appendChild(hulp);
+  const af=spKlaar(x);
+  const opnieuw=()=>spTekenOpdracht(body,g,si,i,v,tekenBord);
+  /* een poging verwerken */
+  const poging=(goed,extra)=>{
+    if(goed){ x.ok=true; if(!x.fout&&!x.hint){ g.combo++; g.besteCombo=Math.max(g.besteCombo,g.combo); x.bonus=g.combo>=2?Math.min(g.combo,10)*10:0 } else { g.combo=0; x.bonus=0 } }
+    else { x.fout++; g.combo=0; if(x.fout>=SPEL.maxFout) x.weg=true; if(extra!=null) (x.gekozen=x.gekozen||[]).push(extra) }
+    if(goed||x.weg) g.kijk={si,i,net:true};
+    save(); render(); body=document.querySelector(".sp-vraag .sp-body")||body;
+    if(goed) spPop(body,"+"+(Math.round(spPunt(x)*100)+(x.bonus||0))+" ⭐"+(x.bonus?` 🔥×${g.combo}`:"")) };
+  /* --- per soort --- */
+  if(v.code&&v.type!=="bug") zone.appendChild($(spCodeHtml(v.code)));
+  if(v.type==="mc"){ const box=$(`<div class="sp-opts ${v.mono?"mono":""}"></div>`); zone.appendChild(box);
+    v.opties.forEach((o,k)=>{ const weg=(x.gekozen||[]).includes(k)||(x.hint&&(x.verborgen||[]).includes(k)), juist=k===v.juist;
+      const b=$(`<button type="button" class="sp-opt ${af&&juist?"juist":""} ${weg&&!juist?(x.verborgen||[]).includes(k)?"verborgen":"fout":""}"></button>`); b.textContent=o;
+      b.disabled=af||weg; b.onclick=()=>poging(k===v.juist,k); box.appendChild(b) }) }
+  else if(v.type==="invul"){ const r=$(`<div class="sp-invul"><span class="sp-prompt">Uitvoer:</span><input type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Typ precies wat Python toont"><button class="btn">Controleer</button></div>`); zone.appendChild(r);
+    const inp=r.querySelector("input"), knop=r.querySelector("button"); spGeenPlak(inp);
+    inp.value=x.antw||""; if(af){ inp.value=x.ok?x.antw:v.antwoord[0]; inp.disabled=true; knop.remove() }
+    const check=()=>{ const c=spInvulCheck(v,inp.value); x.antw=inp.value;
+      if(c.leeg||c.bijna){ fb.className="fb info"; fb.textContent=c.msg; save(); return }
+      poging(c.ok) };
+    knop.onclick=check; inp.onkeydown=e=>{ if(e.key==="Enter") check() };
+    if(!af) setTimeout(()=>inp.focus({preventScroll:true}),30) }
+  else if(v.type==="koppel"){ const box=$(`<div class="sp-koppel"></div>`); zone.appendChild(box);
+    const keuze=x.keuze||[];
+    v.items.forEach((it,k)=>{ const rij=$(`<div class="sp-krij"><span class="${v.codeLinks?"sp-chip":""}">${esc(it.links)}</span><select><option value="">— kies —</option>${v.keuzes.map((kz,j)=>`<option value="${j}">${esc(kz)}</option>`).join("")}</select></div>`);
+      const sel=rij.querySelector("select"); if(af){ sel.value=it.juist; sel.disabled=true; sel.classList.add("right") } else if(keuze[k]!=null) sel.value=keuze[k];
+      sel.onchange=()=>{ (x.keuze=x.keuze||[])[k]=sel.value; save() }; box.appendChild(rij) });
+    if(!af){ const kn=$(`<div class="actions"><button class="btn">Controleer</button></div>`); zone.appendChild(kn);
+      kn.querySelector("button").onclick=()=>{ const s=[...box.querySelectorAll("select")];
+        if(s.some(e=>e.value==="")){ fb.className="fb info"; fb.textContent="Maak eerst bij elke regel een keuze."; return }
+        const nJuist=s.filter((e,k)=>+e.value===v.items[k].juist).length; x.laatst=nJuist; poging(nJuist===s.length) } } }
+  else if(v.type==="volgorde"){ if(!x.volg) x.volg=[]; const alle=[...v.regels.map((r,k)=>({t:r.t,k})),...v.extra.map((t,k)=>({t,k:100+k}))];
+    if(!x.pool) x.pool=spelRng(spelHash(g.seed+"|v|"+spKey(si,i))).mix(alle.map(a=>a.k));
+    const tekst=k=>alle.find(a=>a.k===k).t;
+    const prog=$(`<div class="sp-prog"><div class="sp-lbl">Jouw programma</div></div>`), pool=$(`<div class="sp-pool"><div class="sp-lbl">Klik een regel om ze toe te voegen</div></div>`);
+    zone.appendChild(pool); zone.appendChild(prog);
+    const volg=af?v.regels.map((_,k)=>k):x.volg;
+    volg.forEach((k,n)=>{ const b=$(`<button type="button" class="sp-regel in"><span class="sp-rn">${n+1}</span></button>`); b.appendChild(document.createTextNode(tekst(k))); b.disabled=af;
+      b.onclick=()=>{ x.volg.splice(n,1); save(); opnieuw() }; prog.appendChild(b) });
+    if(!volg.length) prog.appendChild($(`<div class="sp-leeg">Nog leeg</div>`));
+    x.pool.filter(k=>!volg.includes(k)).forEach(k=>{ const b=$(`<button type="button" class="sp-regel"></button>`); b.textContent=tekst(k); b.disabled=af;
+      b.onclick=()=>{ x.volg.push(k); save(); opnieuw() }; pool.appendChild(b) });
+    if(!af){ const kn=$(`<div class="actions"><button class="btn">Controleer</button><button class="btn secondary">Leegmaken</button></div>`); zone.appendChild(kn);
+      kn.querySelector(".secondary").onclick=()=>{ x.volg=[]; save(); opnieuw() };
+      kn.querySelector("button").onclick=()=>{ const n=v.regels.length, ks=x.volg;
+        if(ks.filter(k=>k<100).length<n){ fb.className="fb info"; fb.textContent=`Je programma heeft ${n} regels nodig. Voeg de ontbrekende regels toe.`; return }
+        const goed=ks.length===n&&ks.every(k=>k<100)&&ks.every((k,j)=>j===0||v.regels[ks[j-1]].rang<=v.regels[k].rang);
+        poging(goed) } } }
+  else if(v.type==="bug"){ const box=$(`<div class="sp-bug"></div>`); zone.appendChild(box);
+    v.code.split("\n").forEach((l,k)=>{ const nr=k+1, weg=(x.gekozen||[]).includes(nr);
+      const b=$(`<button type="button" class="sp-bregel ${af&&nr===v.fout?"juist":""} ${weg?"fout":""}"><span class="sp-rn">${nr}</span><span class="sp-bt"></span></button>`); b.querySelector(".sp-bt").textContent=l||" ";
+      b.disabled=af||weg; b.onclick=()=>poging(nr===v.fout,nr); box.appendChild(b) }) }
+
+  /* feedback */
+  if(af){ fb.className="fb "+(x.ok?"ok":"bad");
+    fb.innerHTML=(x.ok?`✔ <b>Juist!</b> ${x.fout?`(na ${x.fout} ${x.fout===1?"foute poging":"foute pogingen"}) `:""}+${fmt(spPunt(x))} punt. `:`✘ <b>${SPEL.maxFout} keer fout.</b> Het juiste antwoord staat nu hierboven (0 punten). `)+esc(v.uitleg);
+    const verder=$(`<button class="btn">${g.kijk&&!g.kijk.net?"➜ Terug naar de opdracht":i+1<lijst.length?"Volgende opdracht ➜":"Systeem afronden ➜"}</button>`);
+    verder.onclick=()=>{ g.kijk=null; save(); render(); const k=document.querySelector(".sp-vraag"); if(k) k.scrollIntoView({behavior:"smooth",block:"start"}) };
+    hulp.appendChild(verder); setTimeout(()=>verder.focus({preventScroll:true}),30) }
+  else { if(x.fout){ fb.className="fb bad"; fb.textContent=`✘ Nog niet${v.type==="koppel"&&x.laatst!=null?` (${x.laatst} van ${v.items.length} juist)`:""}. Je hebt nog ${SPEL.maxFout-x.fout} ${SPEL.maxFout-x.fout===1?"kans":"kansen"}.` }
+    if(x.hint){ if(v.type!=="mc"||v.tip) hulp.appendChild($(`<div class="hintbox"><b>🔦 Scanner</b><div>${v.type==="mc"&&!v.tip?"":esc(v.tip||"")}</div></div>`)) }
+    else { const hb=$(`<button class="btn hint">🔦 Scanner${OEFEN()?"":" (halveert de punten)"}</button>`);
+      hb.onclick=()=>{ x.hint=true;
+        if(v.type==="mc"){ const fout=v.opties.map((_,k)=>k).filter(k=>k!==v.juist&&!(x.gekozen||[]).includes(k)); x.verborgen=spelRng(spelHash(g.seed+"|h|"+spKey(si,i))).mix(fout).slice(0,Math.max(0,fout.length-1)) }
+        save(); opnieuw() };
+      hulp.appendChild(hb) } }
+  if(x.hint&&v.type==="mc"&&!af&&!v.tip) fb.insertAdjacentHTML("beforeend",`<div style="margin-top:4px">🔦 De scanner heeft foute antwoorden weggefilterd.</div>`);
+}
+function spPop(el,t){ const p=$(`<div class="sp-pop"></div>`); p.textContent=t; el.appendChild(p); setTimeout(()=>p.remove(),1600) }
+
+function renderSpelFinale(m,g,I,tekenBord){
+  const o=I.finale, f=g.fin;
+  if(f.controles==null) f.controles=0;
+  const c=$(`<div class="card sp-vraag step ${f.ok?"done":""}"><div class="sp-skop"><span class="sp-ic2">🏁</span><div style="flex:1"><div class="kicker">Finale</div><h3 style="margin:0">${o.titel}</h3></div></div>${o.html}
+    ${OEFEN()?"":`<div class="box" style="font-size:15px">De finale is <b>${SPEL.finaleMax} punten</b> waard. De eerste ${CIJFER.gratisControles} keer ✓ Controleer zijn gratis, daarna kost elke poging ${fmt(CIJFER.perExtraControle)} punt (max. 2). Een tip kost 1 punt, de oplossing bekijken 2 punten. De klasafspraken tellen mee (${fmt(CIJFER.perAfspraak)} per overtreding).</div>`}</div>`);
+  m.appendChild(c);
+  const fb=$(`<div class="fb"></div>`), hulp=$(`<div class="actions"></div>`), extra=$(`<div></div>`);
+  const blok=codeBlok({waarde:f.code??o.starter, onCode:v=>{f.code=v;save()}, invoer:f.invoer??o.invoer, onInvoer:v=>{f.invoer=v;save()},
+    controleer:async(code,out)=>{ const r=await nakijken(code,o,o.invoerNamen);
+      if(r.stijl){ r.stijl=r.stijl.filter(s=>!NAAM_AFSPRAAK.test(s.msg)); if(r.stijlFout&&!r.stijl.length){ r.ok=true; r.stijlFout=false; r.msg="Juist!" } }
+      const werktNu=r.ok||r.stijlFout;
+      if(!(f.werkt&&werktNu)) f.controles++;
+      if(werktNu&&!f.werkt){ f.werkt=true; f.afspraken=r.ok?0:r.stijl.length }
+      if(r.toon) toonUit(out,{out:r.toon.out,err:r.toon.err}); else out.style.display="none";
+      if(r.ok){ f.ok=true; f.oplossing=code; save(); blok.vergrendel(); c.classList.add("done"); render(); window.scrollTo(0,0); return }
+      save(); toonFb(fb,r); if(r.stijlFout) fb.insertAdjacentHTML("beforeend",`<div class="ex" style="margin-top:6px;font-size:14px">Verbeter de overtredingen. Opnieuw controleren kost geen pogingen meer.</div>`);
+      verfHulp(); tekenBord() }});
+  c.appendChild(blok); c.appendChild(fb); c.appendChild(hulp); c.appendChild(extra);
+  function verfHulp(){ hulp.innerHTML=""; extra.innerHTML="";
+    if(f.tip) extra.appendChild($(`<div class="hintbox"><b>💡 Tip</b><div>${esc(o.tip)}</div></div>`));
+    if(f.opl) extra.appendChild($(`<div class="hintbox"><b>👀 Zo kan het</b><pre>${esc(o.oplossing)}</pre>Typ het zelf over en probeer te begrijpen wat elke regel doet.</div>`));
+    if(f.ok) return;
+    if(!f.tip){ const tb=$(`<button class="btn hint">💡 Tip (${OEFEN()?"gratis":"kost 1 punt"})</button>`); tb.onclick=()=>{ if(OEFEN()||confirm("De tip kost 1 punt. Wil je de tip zien?")){ f.tip=true; save(); verfHulp(); tekenBord() } }; hulp.appendChild(tb) }
+    if(!f.opl&&f.controles>=(OEFEN()?1:3)){ const ob=$(`<button class="btn secondary">👀 Toon een oplossing (${OEFEN()?"gratis":"kost 2 punten"})</button>`); ob.onclick=()=>{ if(OEFEN()||confirm("Een oplossing bekijken kost 2 punten. Wil je ze zien?")){ f.opl=true; save(); verfHulp(); tekenBord() } }; hulp.appendChild(ob) } }
+  if(f.ok){ blok.vergrendel(); fb.className="fb ok"; fb.innerHTML=`🚀 <b>Lancering geslaagd!</b> Je lanceercode werkt in alle situaties. +${fmt(spFinalePunt(g))} van ${SPEL.finaleMax} punten (${f.controles} ${f.controles===1?"poging":"pogingen"}).` }
+  verfHulp();
+}
+
+function renderSpelAfronden(m,g){
+  const c=spelCijfer(g), C=CIJFER, af=$(`<div class="card" id="afronden"></div>`); m.appendChild(af);
+  const rij=(t,v)=>`<div class="line"><span>${t}</span><span>${v}</span></div>`;
+  const lijnen=SPEL_STATIONS.map((st,si)=>rij(`${st.icoon} ${esc(st.naam)}`,`${fmt(Math.round(c.per[si]*100)/100)} / ${st.gen.length}`)).join("")+rij("🏁 Finale: lanceercode",`${fmt(c.fp)} / ${SPEL.finaleMax}`);
+  if(OEFEN()){ af.innerHTML=`<div class="kicker">Afronden</div><h3>Oefenronde: geen cijfer</h3><div>${lijnen}${rij("<b>Totaal</b>",`<b>${fmt(Math.round(c.totaal*100)/100)} / ${c.max}</b>`)}</div>
+      <div class="actions" style="margin-top:14px"><button class="btn reset">🔄 Nieuwe oefenronde (nieuwe getallen)</button></div>`;
+    af.querySelector(".reset").onclick=()=>{ if(!confirm("Een nieuwe oefenronde starten met nieuwe getallen? Je huidige oefenronde wordt gewist.")) return; S.spelOefenNr=(S.spelOefenNr||0)+1; if(S.oefen) delete S.oefen.spel; save(); render(); window.scrollTo(0,0) }; return }
+  const [ri,rn]=spelRang(c.cijfer);
+  af.innerHTML=`<div class="kicker">Afronden</div><h3>Jouw resultaat</h3>
+    <div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="score">${c.klaar?fmt(c.cijfer):"…"}</span><span>${c.klaar?`op ${C.maximum} · rang: ${ri} <b>${rn}</b>`:"Je cijfer verschijnt zodra alle 6 systemen en de finale klaar zijn."}</span></div>
+    <div style="margin-top:10px">${lijnen}${rij("<b>Totaal</b>",`<b>${fmt(Math.round(c.totaal*100)/100)} / ${c.max}</b>`)}${rij("Foute pogingen / scanner gebruikt",`${c.fouten} / ${c.hints}`)}</div>
+    <div class="actions" style="margin-top:14px"><button class="btn" id="stuur" ${c.klaar?"":"disabled"}>📤 Verstuur naar mijn leerkracht</button></div>
+    <div class="fb" id="stuurfb"></div>`;
+  if(g.verstuurd){ const f=af.querySelector("#stuurfb"); f.className="fb ok"; f.innerHTML=`✔ Verstuurd op ${esc(g.verstuurd.op)} met cijfer ${fmt(g.verstuurd.cijfer)}.`+(g.verstuurd.cijfer!==c.cijfer?" <b>Je cijfer is sindsdien veranderd: verstuur opnieuw.</b>":"");
+    const ob=$(`<div class="actions"><button class="btn secondary">🏋️ Nog eens spelen in de oefenruimte (nieuwe getallen)</button></div>`); ob.querySelector("button").onclick=()=>{ S.modus="oefen"; go("G:"+SPEL.id) }; af.appendChild(ob) }
+  af.querySelector("#stuur").onclick=()=>{
+    const fin=g.fin, samenv=["# "+SPEL.formTitel+": "+fmt(Math.round(c.totaal*100)/100)+"/"+c.max+" punten"]
+      .concat(SPEL_STATIONS.map((st,si)=>{ let f=0,h=0,w=0; st.gen.forEach((_,i)=>{ const x=g.st[spKey(si,i)]||{}; f+=x.fout||0; h+=x.hint?1:0; w+=x.weg?1:0 });
+        return `# ${st.naam} (${st.sub}): ${fmt(Math.round(c.per[si]*100)/100)}/${st.gen.length}, ${f} fout, ${h} scanner${w?`, ${w} niet gevonden`:""}` }))
+      .concat([`# Finale: ${fmt(c.fp)}/${SPEL.finaleMax}, ${fin.controles||0} ${(fin.controles||0)===1?"poging":"pogingen"}${fin.tip?", tip":""}${fin.opl?", oplossing bekeken":""}`, `# Beste combo: ${g.besteCombo}`, "", fin.oplossing||""]).join("\n");
+    Object.assign(g,{controles:c.fouten+(fin.controles||0), hulp:c.hints+(fin.tip?1:0)+(fin.opl?1:0), afspraken:fin.afspraken||0, extraOk:false, oplossing:samenv});
+    verstuur({titel:SPEL.formTitel},g,c) };
+}
+
 /* ---------------- Schermen ---------------- */
 function lvlNr(o,i){ const m=o.titel.match(/^\S+ (\d+[a-z]?) - /); return m?m[1]:i+1 }
 function go(id){S.huidig=id;save();render();window.scrollTo(0,0)}
@@ -4730,6 +5273,7 @@ function render(){const m=document.getElementById("main"); m.innerHTML="";
   if(OEFEN()&&!oefenOpen(S.huidig)) S.modus="punten";
   document.body.classList.toggle("oefenmodus",OEFEN());
   if(OEFEN()&&S.naam&&S.klas) m.appendChild($(`<div class="oefenbanner">🏋️ <b>Oefenruimte</b> · Je oefent voor de toets. Dit telt <b>niet</b> mee voor je punten en er wordt <b>niets verstuurd</b>. Hulp, tips en oplossingen zijn hier gratis.</div>`));
+  if(String(S.huidig).startsWith("G:")&&S.naam&&S.klas) return renderSpel(m);
   if(String(S.huidig).startsWith("T:")&&S.naam&&S.klas){ const les=THEORIE.find(l=>"T:"+l.id===S.huidig); if(les) return renderTheorie(m,les) }
   if(String(S.huidig).startsWith("R:")&&S.naam&&S.klas&&!OEFEN()){ const rem=REMEDIERINGEN.find(r=>"R:"+r.id===S.huidig); if(rem) return renderRemediering(m,rem) }
   const oef=OEFENINGEN.find(o=>o.id===S.huidig&&o.klaar)||(!OEFEN()&&REM_OEF.find(o=>o.id===S.huidig));
@@ -4739,7 +5283,7 @@ function render(){const m=document.getElementById("main"); m.innerHTML="";
   if(OEFEN()){ S.modus="punten"; save(); return render() }
   renderStart(m)}
 /* Oefenruimte: een oefening gaat pas open als ze op punten verstuurd is */
-function oefenOpen(id){ id=String(id); if(id.startsWith("T:")){ const t=(S.theorie||{})[id.slice(2)]; return !!(t&&t.verstuurd) } const a=(S.oef||{})[id]; return !!(a&&a.verstuurd) }
+function oefenOpen(id){ id=String(id); if(id.startsWith("G:")) return !!(S.spel&&S.spel.verstuurd); if(id.startsWith("T:")){ const t=(S.theorie||{})[id.slice(2)]; return !!(t&&t.verstuurd) } const a=(S.oef||{})[id]; return !!(a&&a.verstuurd) }
 
 function renderStart(m){
   const c=$(`<div class="card"><div class="kicker">Welkom</div><h2>Python oefeningen</h2>
@@ -4777,13 +5321,18 @@ function renderStart(m){
       <button type="button" data-tab="tekenen">🐢 Tekenen <span class="tel">${telKlaar(tekenOef)}/${telOpen(tekenOef)}</span></button>
     </div><div class="tabinhoud"></div></div>`);
   if(!S.deel) S.deel="oef";
-  const hoofd=$(`<div class="hoofdtabs" role="tablist"><button type="button" data-deel="theorie">📖 Theorie<span>Uitleg, inoefenen en punten</span></button><button type="button" data-deel="oef">✏️ Oefeningen<span>Klas, werelden en tekenen</span></button><button type="button" data-deel="oefenruimte">🏋️ Oefenruimte<span>Oefen voor de toets</span></button><button type="button" data-deel="remediering">🩹 Remediëring<span>Extra oefenen na de toets</span></button></div>`);
+  const hoofd=$(`<div class="hoofdtabs vijf" role="tablist"><button type="button" data-deel="spel">🚀 Opfrisspel<span>Missie Herstart</span></button><button type="button" data-deel="theorie">📖 Theorie<span>Uitleg, inoefenen en punten</span></button><button type="button" data-deel="oef">✏️ Oefeningen<span>Klas, werelden en tekenen</span></button><button type="button" data-deel="oefenruimte">🏋️ Oefenruimte<span>Oefen voor de toets</span></button><button type="button" data-deel="remediering">🩹 Remediëring<span>Extra oefenen na de toets</span></button></div>`);
   m.appendChild(hoofd);
   const theorie=$(`<div class="card"><p class="w-intro" style="margin-top:0">Hier lees je de uitleg en oefen je in. Ook hier krijg je <b>punten</b>: op het einde verstuur je je resultaat naar je leerkracht.</p><div class="th-lessen"></div></div>`); m.appendChild(theorie);
   THEORIE.forEach(les=>{ const tl=theorieTel(les);
     const b=$(`<button type="button" class="th-les"><span class="w-icoon">${les.icoon}</span><span><span class="w-naam">${esc(les.titel)}</span><span class="w-sub">${esc(les.sub)}</span></span>${TH(les.id).verstuurd?`<span class="pill ok">✔ ${fmt(TH(les.id).verstuurd.cijfer)}/10</span>`:`<span class="tel">${tl.k}/${tl.n}</span>`}</button>`);
     b.onclick=()=>open({id:"T:"+les.id}); theorie.querySelector(".th-lessen").appendChild(b) });
   m.appendChild(kaart);
+  /* ---- opfrisspel ---- */
+  const spelKaart=$(`<div class="card sp-ruimte"><div class="sp-start"><span class="sp-raket">${SPEL.icoon}</span><div style="flex:1;min-width:220px"><div class="kicker" style="color:#9fb6e0">Opfrisspel · ${esc(SPEL.sub)}</div><h2 style="color:#fff;margin:2px 0 4px">${SPEL.titel}</h2><div style="font-size:15px">Het ruimteschip Python-1 lag 4 weken in slaapstand. Herstart de 6 systemen met wat je over Python weet en schrijf de lanceercode. Ook hier krijg je <b>punten</b>: op het einde verstuur je je resultaat naar je leerkracht.</div></div><div class="sp-stat"></div></div><div class="actions"><button class="btn" id="spelknop"></button></div></div>`); m.appendChild(spelKaart);
+  { const sg=S.spel||{}, gestart=sg.st&&Object.keys(sg.st).length;
+    spelKaart.querySelector("#spelknop").textContent=sg.verstuurd?`✔ Verstuurd (${fmt(sg.verstuurd.cijfer)}/10) · bekijk je missie`:gestart?"🚀 Verder met de missie":"🚀 Start de missie";
+    spelKaart.querySelector("#spelknop").onclick=()=>open({id:"G:"+SPEL.id}) }
   /* ---- remediëring ---- */
   const remKaart=$(`<div class="card"><p class="w-intro" style="margin-top:0">🩹 Ging een deel van de toets nog niet goed? Hier oefen je het opnieuw. Kies de remediëring en typ je <b>persoonlijke code</b> die je van je leerkracht kreeg. Ook hier krijg je <b>punten</b> en verstuur je je resultaat naar je leerkracht.</p><div class="th-lessen"></div></div>`); m.appendChild(remKaart);
   REMEDIERINGEN.forEach(rem=>{ const R=(S.remed||{})[rem.id]||{}, l=remLijst(rem,R.code), k=l.filter(o=>(S.oef[o.id]||{}).verstuurd).length;
@@ -4791,7 +5340,7 @@ function renderStart(m){
     b.onclick=()=>open({id:"R:"+rem.id}); remKaart.querySelector(".th-lessen").appendChild(b) });
   /* ---- oefenruimte ---- */
   const ruimte=$(`<div class="card"><p class="w-intro" style="margin-top:0">🏋️ Hier oefen je opnieuw voor de toets. Een oefening gaat hier pas open <b>nadat je ze op punten verstuurd hebt</b>. In de oefenruimte begin je met een lege oefening, is hulp gratis, krijg je geen punten en wordt er niets verstuurd. Je cijfers blijven zoals ze zijn.</p></div>`); m.appendChild(ruimte);
-  const oefenStatus=id=>{ const so=S.oefen||{}; if(String(id).startsWith("T:")){ const t=(so.theorie||{})[id.slice(2)]; if(!t) return ""; const les=THEORIE.find(l=>l.id===id.slice(2)); const k=Object.values(t.quiz||{}).filter(x=>x===true).length+les.oefeningen.filter(o=>((t.oef||{})[o.id]||{}).ok).length; return k?`<span class="pill mid">${k}/${les.quiz.length+les.oefeningen.length}</span>`:"" }
+  const oefenStatus=id=>{ const so=S.oefen||{}; if(String(id).startsWith("G:")) return so.spel&&so.spel.st&&Object.keys(so.spel.st).length?'<span class="pill mid">bezig</span>':""; if(String(id).startsWith("T:")){ const t=(so.theorie||{})[id.slice(2)]; if(!t) return ""; const les=THEORIE.find(l=>l.id===id.slice(2)); const k=Object.values(t.quiz||{}).filter(x=>x===true).length+les.oefeningen.filter(o=>((t.oef||{})[o.id]||{}).ok).length; return k?`<span class="pill mid">${k}/${les.quiz.length+les.oefeningen.length}</span>`:"" }
     const a=(so.oef||{})[id]; return !a?"":a.ok?'<span class="pill ok">✔ geoefend</span>':(a.controles||a.code)?'<span class="pill mid">bezig</span>':"" };
   const oefenIn=o=>{ if(S.klas&&S.naam.trim()) S.modus="oefen"; open(o) };
   if(!S.dicht) S.dicht={};
@@ -4806,6 +5355,7 @@ function renderStart(m){
   const klasR=volgordeKlas().filter(o=>o.klaar), hfdR={}; klasR.forEach(o=>{ const h=o.id.split(".")[0]; (hfdR[h]=hfdR[h]||[]).push(o) });
   const werR=wereldOef.filter(o=>o.klaar), tekR=tekenOef.filter(o=>o.klaar);
   const CATS=[
+    {k:"spel",nr:"🚀",kop:"Opfrisspel",groepen:[{lijst:[{id:"G:"+SPEL.id,titel:SPEL.titel+" (nieuwe getallen)",klaar:true}]}]},
     {k:"th",nr:"📖",kop:"Theorie",groepen:[{lijst:THEORIE.map(l=>({id:"T:"+l.id,titel:l.titel,klaar:true}))}]},
     {k:"klas",nr:"📘",kop:"Klasoefeningen",groepen:Object.keys(hfdR).sort((x,y)=>x-y).map(h=>({k:"h"+h,nr:h,titel:HOOFDSTUKKEN[h]||"Hoofdstuk "+h,lijst:hfdR[h]}))},
     {k:"wer",nr:"🎮",kop:"Programmeerwerelden",groepen:[...new Set(werR.map(o=>o.groep))].map(g=>{ const info=WERELD_INFO[g]||{}; return {k:"w"+g,nr:info.icoon||"🎮",titel:info.naam||g,lijst:werR.filter(o=>o.groep===g)} })},
@@ -4815,7 +5365,7 @@ function renderStart(m){
     c.groepen.forEach(g=>{ if(!g.k){ const ex=$(`<div class="exlist" style="padding:0"></div>`); g.lijst.forEach(o=>ex.appendChild(knop(o))); binnen.appendChild(ex); return }
       const sub=uitvouw("or-"+g.k,"",g.nr,g.titel,g.lijst,telOpenR(g.lijst)>0), ex=$(`<div class="exlist"></div>`); g.lijst.forEach(o=>ex.appendChild(knop(o))); sub.appendChild(ex); binnen.appendChild(sub) });
     ruimte.appendChild(cat) });
-  const kiesDeel=d=>{ S.deel=d; save(); hoofd.querySelectorAll("button").forEach(b=>b.classList.toggle("aan",b.dataset.deel===d)); theorie.hidden=d!=="theorie"; kaart.hidden=d!=="oef"; ruimte.hidden=d!=="oefenruimte"; remKaart.hidden=d!=="remediering" };
+  const kiesDeel=d=>{ S.deel=d; save(); hoofd.querySelectorAll("button").forEach(b=>b.classList.toggle("aan",b.dataset.deel===d)); theorie.hidden=d!=="theorie"; spelKaart.hidden=d!=="spel"; kaart.hidden=d!=="oef"; ruimte.hidden=d!=="oefenruimte"; remKaart.hidden=d!=="remediering" };
   hoofd.querySelectorAll("button").forEach(b=>b.onclick=()=>kiesDeel(b.dataset.deel));
   const inhoud=kaart.querySelector(".tabinhoud");
   const voortgang=(lijst,tekst)=>{ const k=telKlaar(lijst), n=telOpen(lijst), pct=n?Math.round(k/n*100):0;
