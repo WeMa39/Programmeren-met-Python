@@ -4833,7 +4833,7 @@ function codeBlok({waarde,onCode,invoer,onInvoer,controleer,uitvoeren}){
    ================================================================ */
 const SPEL={id:"herstart", titel:"Missie Herstart", formTitel:"Opfrisspel - Missie Herstart", icoon:"🚀",
   sub:"Datatypes, variabelen, operatoren, if/else en elif",
-  versie:3, finaleMax:4, pogingPunten:[1,0.5,0.25], maxFout:3};
+  versie:4, finaleMax:4, pogingPunten:[1,0.5,0.25], maxFout:3};
 
 function spelHash(s){ let h=0x811c9dc5; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619) } return h>>>0 }
 function spelRng(seed){ let a=seed>>>0;
@@ -5116,7 +5116,8 @@ function spCodeHtml(code){ return `<pre class="sp-code">${esc(code)}</pre>` }
    een gevonden mijn ontmijnen kost 1 energie extra. Vlaggen zetten is gratis.
    BUG-bot loopt de kortste veilige weg en schuift na elk systeem op; zijn laatste stappen zet hij als
    jouw energie na de finale op is. Wie eerst bij de uitgang is, wint. */
-const DH={rijen:14, kol:20, mijnen:50, finaleFactor:2, botFrac:[0,0.16,0.32,0.48,0.63,0.78,0.9], ontmijnKost:1, terug:2, detStraal:2};
+const DH={rijen:14, kol:20, mijnen:50, finaleFactor:2, botFrac:[0,0.16,0.32,0.48,0.63,0.78,0.9], ontmijnKost:1, terug:2, detStraal:1, detCombo:10, detTijd:3000};
+let spTijdelijk=null;   /* detector: 8 vakjes rond de speler even zichtbaar */
 const DIRS=[[-1,0,"boven"],[0,1,"rechts"],[1,0,"onder"],[0,-1,"links"]];
 const dhK=(y,x)=>y+","+x;
 function spelVeld(seed){ const R=DH.rijen, C=DH.kol, start=[R-1,0], uit=[0,C-1];
@@ -5165,9 +5166,11 @@ function spStap(g,D,ny,nx,teken){ const R=spRace(g); if(R.uit) return;
     const n=D.getal[k]; teken(n?`Hier liggen ${n} ${n===1?"mijn":"mijnen"} rond je (ook schuin).`:"Geen mijnen rond dit vakje: alle vakjes ernaast zijn veilig.") }
   if(R.pos[0]===D.uit[0]&&R.pos[1]===D.uit[1]){ R.uit=true; R.uitNa=spLevelsKlaar(g); R.botBijUit=Math.round(D.L*DH.botFrac[Math.min(R.uitNa,6)]); teken("🎉 Je bent ontsnapt! BUG-bot kijkt jaloers toe.",false,true) }
   save() }
-function spDetector(g,D,teken){ const R=spRace(g); if(spDetectors(g)<1) return; R.detGebruikt++;
-  const [y,x]=R.pos; let n=0; D.mijnen.forEach(k=>{ const [a,b]=k.split(",").map(Number); if(Math.max(Math.abs(a-y),Math.abs(b-x))<=DH.detStraal&&!R.onthuld.includes(k)&&!R.boem.includes(k)&&!R.ontmijnd.includes(k)){ R.onthuld.push(k); n++ } });
-  save(); teken(n?`🔦 De detector vond ${n} ${n===1?"mijn":"mijnen"} in het gebied van 5 × 5 rond je.`:"🔦 Geen mijnen in het gebied van 5 × 5 rond je. Veilig!") }
+function spDetector(g,D,teken){ const R=spRace(g); if(spDetectors(g)<1||spTijdelijk) return; R.detGebruikt++; save();
+  const [y,x]=R.pos, keys=[]; for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){ const a=y+dy,b=x+dx; if((dy||dx)&&a>=0&&b>=0&&a<D.R&&b<D.C) keys.push(dhK(a,b)) }
+  const n=keys.filter(k=>D.mijnen.includes(k)&&!R.boem.includes(k)&&!R.ontmijnd.includes(k)).length;
+  spTijdelijk={keys}; teken(`🔦 Detector: kijk goed, je ziet de 8 vakjes rond je maar ${DH.detTijd/1000} seconden! (${n} ${n===1?"mijn":"mijnen"})`);
+  setTimeout(()=>{ spTijdelijk=null; const p=document.querySelector(".sp-dh"); (p&&p.teken?p.teken:teken)("🔦 De detector is uit. Zet eventueel een 🚩 vlag waar je een mijn zag.") },DH.detTijd) }
 
 const DH_KLEUR=["","#1f5fd6","#1e8a3c","#c62828","#3a1f9e","#8a2a12","#00838f","#222","#666"];
 function spDoolhofPaneel(g,D){ spRaceStart(g,D); const R=spRace(g), Z=24, W=D.C*Z, H=D.R*Z;
@@ -5187,6 +5190,8 @@ function spDoolhofPaneel(g,D){ spRaceStart(g,D); const R=spRace(g), Z=24, W=D.C*
       else if(R.onthuld.includes(k)&&!R.ontmijnd.includes(k)) s+=`<rect x="${X+1}" y="${Y+1}" width="${Z-2}" height="${Z-2}" fill="#ff5a5a55"/><text ${mid} font-size="17">💣</text>`;
       else if(R.vlag.includes(k)) s+=`<text ${mid} font-size="16">🚩</text>`;
       else if(open&&D.getal[k]&&!(y===R.pos[0]&&x===R.pos[1])) s+=`<text ${mid} font-size="17" font-weight="800" fill="${DH_KLEUR[D.getal[k]]}" font-family="system-ui,sans-serif">${D.getal[k]}</text>`;
+      if(spTijdelijk&&spTijdelijk.keys.includes(k)){ const mijn=D.mijnen.includes(k)&&!R.boem.includes(k)&&!R.ontmijnd.includes(k);
+        s+=`<rect x="${X+1}" y="${Y+1}" width="${Z-2}" height="${Z-2}" fill="${mijn?"#ff5a5a":"#fff6c2"}" stroke="#ffd166" stroke-width="2"/>`+(mijn?`<text ${mid} font-size="15">💣</text>`:D.getal[k]?`<text ${mid} font-size="15" font-weight="800" fill="${DH_KLEUR[D.getal[k]]}" font-family="system-ui,sans-serif">${D.getal[k]}</text>`:"") }
       if(y===D.uit[0]&&x===D.uit[1]&&!R.uit) s+=`<text ${mid} font-size="20">🚪</text>`;
       s+=`<rect x="${X}" y="${Y}" width="${Z}" height="${Z}" fill="transparent" data-y="${y}" data-x="${x}" class="sp-cel"/>` }
     s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#5b6475" stroke-width="2"/>`;
@@ -5198,10 +5203,10 @@ function spDoolhofPaneel(g,D){ spRaceStart(g,D); const R=spRace(g), Z=24, W=D.C*
       c.oncontextmenu=ev=>{ ev.preventDefault(); vlag() };
       c.onclick=()=>{ if(vlagModus) return vlag(); const dy=y-R.pos[0], dx=x-R.pos[1];
         if(Math.abs(dy)+Math.abs(dx)===1) spStap(g,D,y,x,teken); else if(dy||dx) teken("Je kunt alleen naar een vakje vlak naast je stappen (boven, onder, links of rechts).") } });
-    info.innerHTML=`<div>⚡ Energie: <b>${e.over}</b> ${e.over===1?"stap":"stappen"}</div><div>🔦 Detectors: <b>${det}</b> <span class="sp-klein">(1 per combo van 3)</span></div><div>🤖 BUG-bot: <b>${bot}/${D.L}</b> stappen · jij: nog minstens <b>${spAfstand(D,R.pos)}</b></div>`
+    info.innerHTML=`<div>⚡ Energie: <b>${e.over}</b> ${e.over===1?"stap":"stappen"}</div><div>🔦 Detectors: <b>${det}</b> <span class="sp-klein">(1 per combo van ${DH.detCombo})</span></div><div>🤖 BUG-bot: <b>${bot}/${D.L}</b> stappen · jij: nog minstens <b>${spAfstand(D,R.pos)}</b></div>`
       +(st.klaar?`<div class="sp-uitslag ${st.gewonnen?"win":"verlies"}">${st.gewonnen?"🏆 Gewonnen: ":"🤖 "}${esc(st.txt)}</div>`:"");
     paneel.querySelectorAll("[data-d]").forEach(b=>b.disabled=R.uit||e.over<1);
-    paneel.querySelector(".det").disabled=R.uit||det<1;
+    paneel.querySelector(".det").disabled=R.uit||det<1||!!spTijdelijk;
     vk.classList.toggle("aan",vlagModus);
     if(melding!=null){ mel.textContent=melding; mel.className="sp-dhmelding"+(boem?" boem":feest?" feest":"") } };
   paneel.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>paneel.beweeg(+b.dataset.d));
@@ -5241,7 +5246,7 @@ function renderSpel(m){
       <ul style="margin:6px 0;padding-left:20px"><li>Elke opdracht is anders: kiezen, typen wat Python toont, koppelen, regels in volgorde zetten of de fout zoeken.</li>
       <li>Je krijgt <b>3 kansen</b> per opdracht. Juist bij de eerste poging is het meest waard en houdt je <b>🔥 combo</b> in leven.</li>
       <li>De <b>🔦 scanner</b> helpt je op weg, maar halveert de punten van die opdracht.</li>
-      <li><b>💣 Mijnenveld-race:</b> elk afgewerkt systeem geeft <b>energie</b> (6/6 = 6 stappen, de finale geeft er tot 8). Met die stappen loop je over het mijnenveld naar de uitgang 🚪 rechtsboven. Het veld is groot: pas met (bijna) alle opdrachten juist geraak je er net uit. Elk vakje waar je komt, toont hoeveel mijnen er rond liggen (ook schuin). Wie op een verborgen mijn stapt, wordt 2 vakjes teruggeblazen. Met een 🚩 vlag markeer je waar je denkt dat een mijn ligt. Een combo van 3 levert een 🔦 <b>mijnendetector</b> op. Een gevonden mijn ontmijnen kost 1 energie extra.</li>
+      <li><b>💣 Mijnenveld-race:</b> elk afgewerkt systeem geeft <b>energie</b> (6/6 = 6 stappen, de finale geeft er tot 8). Met die stappen loop je over het mijnenveld naar de uitgang 🚪 rechtsboven. Het veld is groot: pas met (bijna) alle opdrachten juist geraak je er net uit. Elk vakje waar je komt, toont hoeveel mijnen er rond liggen (ook schuin). Wie op een verborgen mijn stapt, wordt 2 vakjes teruggeblazen. Met een 🚩 vlag markeer je waar je denkt dat een mijn ligt. Wie <b>10 opdrachten na elkaar</b> juist heeft bij de eerste poging (zonder scanner), verdient een zeldzame 🔦 <b>mijnendetector</b>: die toont de 8 vakjes rond je mannetje, maar slechts 3 seconden.</li>
       <li><b>🤖 BUG-bot</b> start op dezelfde plaats als jij en racet mee langs de kortste veilige weg en schuift na elk systeem op. Zijn laatste stappen zet hij als jouw energie na de finale op is. Ben jij eerst bij de uitgang? Dan win je!</li>
       <li>Iedereen krijgt <b>eigen getallen</b> en een andere volgorde van de antwoorden. Afkijken helpt dus niet.</li></ul>
       ${OEFEN()?`<div class="box">🏋️ Dit is een oefenronde met nieuwe getallen. Er wordt niets verstuurd.</div>`:`<div class="box">📊 Je cijfer: elke opdracht is 1 punt waard (1e poging 1, 2e 0,5, 3e 0,25), de finale 4 punten. Op het einde verstuur je je resultaat naar je leerkracht.</div>`}
@@ -5284,7 +5289,7 @@ function spTekenOpdracht(body,g,si,i,v,tekenBord){
   const opnieuw=()=>spTekenOpdracht(body,g,si,i,v,tekenBord);
   /* een poging verwerken */
   const poging=(goed,extra)=>{
-    if(goed){ x.ok=true; if(!x.fout&&!x.hint){ g.combo++; if(g.combo%3===0) g.detTot=(g.detTot||0)+1; g.besteCombo=Math.max(g.besteCombo,g.combo); x.bonus=g.combo>=2?Math.min(g.combo,10)*10:0 } else { g.combo=0; x.bonus=0 } }
+    if(goed){ x.ok=true; if(!x.fout&&!x.hint){ g.combo++; if(g.combo%DH.detCombo===0) g.detTot=(g.detTot||0)+1; g.besteCombo=Math.max(g.besteCombo,g.combo); x.bonus=g.combo>=2?Math.min(g.combo,10)*10:0 } else { g.combo=0; x.bonus=0 } }
     else { x.fout++; g.combo=0; if(x.fout>=SPEL.maxFout) x.weg=true; if(extra!=null) (x.gekozen=x.gekozen||[]).push(extra) }
     if(goed||x.weg) g.kijk={si,i,net:true};
     save(); render(); body=document.querySelector(".sp-vraag .sp-body")||body;
